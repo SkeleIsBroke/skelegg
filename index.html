@@ -1,100 +1,126 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b0d10">
-  <meta name="description" content="SkeleGG — a personal digital space for projects, useful tools and experiments.">
-  <title>SkeleGG — Personal Digital Space</title>
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#f7f6f2">
+  <meta name="description" content="SkeleGG — A creative digital playground.">
+  <meta name="author" content="SkeleGG">
+
+  <title>SkeleGG — Creative Digital Playground</title>
+
+  <!-- Inline favicon so the browser doesn't request a missing /favicon.ico -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23171717'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23ff5733'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style.css">
+
   <script src="script.js" defer></script>
 </head>
+
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="SkeleGG home"><span class="brand-mark">S</span><span>Skele<span class="accent">GG</span><i>.</i></span></a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false"><span></span><span></span></button>
-    <nav class="nav" id="nav">
-      <a class="nav-link active" href="#home">Home</a>
-      <a class="nav-link" href="#about">About</a>
-      <a class="nav-link" href="#projects">Projects</a>
-      <a class="nav-link" href="#tools">Tools</a>
-      <a class="nav-cta" href="#contact">Get in touch <span>↗</span></a>
+
+  <!-- Loading Screen -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <span class="loader-logo">SkeleGG<span>.</span></span>
+    <span class="loader-text">INITIALIZING EXPERIENCE</span>
+  </div>
+
+  <!-- Navigation -->
+  <header class="header">
+    <a href="#home" class="logo">SkeleGG<span>.</span></a>
+
+    <nav class="navigation" aria-label="Main">
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#projects">WORKS</a>
+      <a href="#contact">CONTACT</a>
     </nav>
+
+    <div class="header-status">
+      <span class="status-dot"></span>
+      AVAILABLE FOR EXPERIMENTS
+    </div>
   </header>
 
   <main>
-    <section class="hero section-wrap" id="home">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> INDEPENDENTLY BUILT · ALWAYS LEARNING</div>
-        <h1>A little corner<br>of the <span class="gradient-text">internet.</span></h1>
-        <p class="hero-lede">Hey, I'm <strong>SkeleGG</strong>. This is my digital space for things I build, tools I find useful, and ideas I'm exploring.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="#projects">Explore projects <span>↘</span></a>
-          <a class="button button-quiet" href="#about">A bit about me <span>↗</span></a>
-        </div>
-        <div class="hero-meta"><span>BASED ON CURIOSITY</span><span class="meta-line"></span><span>BUILT ON THE WEB</span></div>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+
+      <div class="hero-top">
+        <span>INDEPENDENT DIGITAL SPACE</span>
+        <span>EST. 2026 — NEPAL <span class="clock" id="nepal-clock"></span></span>
       </div>
-      <div class="hero-art" aria-label="Abstract decorative graphic">
-        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
-        <div class="core"><span>SG</span><small>EST. ∞</small></div>
-        <div class="float-card card-top"><span class="tiny-label">CURRENT MODE</span><strong>Building stuff<span class="accent">.</span></strong></div>
-        <div class="float-card card-bottom"><span class="code-icon">⌘</span><span><small>STATUS</small><strong>Curious as ever</strong></span><span class="live-dot"></span></div>
-        <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+
+      <div class="hero-content">
+
+        <p class="hero-eyebrow">
+          HELLO, INTERNET. I'M
+        </p>
+
+        <h1 class="hero-title">
+          Skele<span>GG</span>
+        </h1>
+
+        <p class="hero-description">
+          Exploring technology, creating things,
+          breaking things, and occasionally fixing them.
+        </p>
+
+        <a href="#projects" class="hero-button">
+          EXPLORE MY WORLD <span>↗</span>
+        </a>
+
       </div>
-      <a class="scroll-cue" href="#about"><span></span> SCROLL TO EXPLORE</a>
+
+      <div class="hero-bottom">
+        <span>SCROLL TO EXPLORE</span>
+        <span class="scroll-indicator">↓</span>
+        <span>01 / 04</span>
+      </div>
+
     </section>
 
-    <section class="section-wrap intro-section" id="about">
-      <div class="section-heading"><span class="section-index">01 / ABOUT</span><span class="section-kicker">THE PERSON BEHIND THE PIXELS</span></div>
-      <div class="about-grid">
-        <div><h2>Not here to<br>do <span class="muted">普通.</span></h2></div>
-        <div class="about-copy">
-          <p class="large-copy">I'm an IT student with a curiosity for how things work — from software and systems to the games I spend time in.</p>
-          <p>SkeleGG is where I collect my experiments, document what I learn, and share little things that might be useful to someone else. It's a work in progress, just like me.</p>
-          <div class="tag-row"><span>TECH</span><span>GAMING</span><span>LEARNING</span><span>MAKING</span></div>
-        </div>
-      </div>
+    <!-- About -->
+    <section class="section" id="about">
+      <span class="section-label">01 — ABOUT</span>
+      <h2>A curious mind in a digital world.</h2>
+      <p>
+        A technology enthusiast exploring development,
+        design, gaming and everything in between.
+      </p>
     </section>
 
-    <section class="section-wrap projects-section" id="projects">
-      <div class="section-heading"><span class="section-index">02 / SELECTED WORK</span><span class="section-kicker">IDEAS TURNED INTO SOMETHING</span></div>
-      <div class="section-title-row"><h2>Things I've <span class="gradient-text">made.</span></h2><span class="side-note">A small collection. More to come.</span></div>
-      <div class="project-grid">
-        <article class="project-card project-featured">
-          <div class="project-visual visual-terminal"><div class="terminal-bar"><i></i><i></i><i></i><span>~/somewhere/project</span></div><div class="terminal-code"><span class="terminal-muted">01</span> <b>const</b> idea = <em>"make it useful"</em>;<br><span class="terminal-muted">02</span> <b>while</b> (curious) {<br><span class="terminal-muted">03</span> &nbsp;&nbsp;build(idea);<br><span class="terminal-muted">04</span> }</div><span class="visual-label">01 — EXPERIMENT</span></div>
-          <div class="project-info"><div><span class="project-type">WEB / EXPERIMENT</span><h3>Something is brewing</h3><p>A space for experiments and small ideas. This card is ready for your first project.</p></div><span class="project-arrow">↗</span></div>
-        </article>
-        <article class="project-card">
-          <div class="project-visual visual-grid"><div class="grid-orb"></div><span class="visual-label">02 — IN PROGRESS</span></div>
-          <div class="project-info"><div><span class="project-type">TOOLS / UTILITIES</span><h3>Useful little things</h3><p>Browser-based helpers that make everyday tasks easier.</p></div><span class="project-arrow">↗</span></div>
-        </article>
-        <article class="project-card">
-          <div class="project-visual visual-lines"><div class="line-stack"><span></span><span></span><span></span><span></span></div><span class="visual-label">03 — NOTES</span></div>
-          <div class="project-info"><div><span class="project-type">LEARNING / NOTES</span><h3>Learning in public</h3><p>Notes, discoveries and things worth remembering along the way.</p></div><span class="project-arrow">↗</span></div>
-        </article>
-      </div>
-      <p class="edit-hint"><span>✳</span> These are starter placeholders. We'll replace them with your real projects as you build them.</p>
+    <!-- Projects (cards are generated by script.js) -->
+    <section class="section" id="projects">
+      <span class="section-label">02 — SELECTED WORKS</span>
+      <h2>Things I've built.</h2>
+      <div class="project-grid" id="project-grid"></div>
+      <noscript>
+        <p>Enable JavaScript to see the project cards.</p>
+      </noscript>
     </section>
 
-    <section class="section-wrap tools-section" id="tools">
-      <div class="section-heading"><span class="section-index">03 / THE TOOLBOX</span><span class="section-kicker">SMALL UTILITIES · NO INSTALLATION</span></div>
-      <div class="section-title-row"><h2>Useful by <span class="gradient-text">design.</span></h2><span class="side-note">Runs right here in your browser.</span></div>
-      <div class="tool-panel">
-        <div class="tool-sidebar"><span class="tiny-label">BROWSER TOOLS</span><button class="tool-tab active" data-tool="counter"><span>01</span> Word counter <b>↗</b></button><button class="tool-tab" data-tool="case"><span>02</span> Text case <b>↗</b></button><div class="tool-note">More tools can be added as the site grows.</div></div>
-        <div class="tool-content">
-          <div class="tool-view active" id="counterTool"><div class="tool-title"><span class="tool-icon">Aa</span><div><h3>Word counter</h3><p>Count words, characters and reading time.</p></div></div><label for="counterInput">YOUR TEXT</label><textarea id="counterInput" placeholder="Paste or type something here..."></textarea><div class="stats-row"><div><strong id="wordCount">0</strong><span>WORDS</span></div><div><strong id="charCount">0</strong><span>CHARACTERS</span></div><div><strong id="readTime">0 min</strong><span>READING TIME</span></div></div></div>
-          <div class="tool-view" id="caseTool"><div class="tool-title"><span class="tool-icon">Aa</span><div><h3>Text case converter</h3><p>Switch text between common formats.</p></div></div><label for="caseInput">YOUR TEXT</label><textarea id="caseInput" placeholder="Type something to transform..."></textarea><div class="case-actions"><button class="mini-button" data-case="upper">UPPERCASE</button><button class="mini-button" data-case="lower">lowercase</button><button class="mini-button" data-case="title">Title Case</button><button class="mini-button" data-case="sentence">Sentence case</button></div><div class="output-wrap"><div><label for="caseOutput">RESULT</label><button id="copyOutput" class="copy-button">Copy</button></div><textarea id="caseOutput" readonly placeholder="Your converted text will appear here..."></textarea><span id="copyStatus" class="copy-status" aria-live="polite"></span></div></div>
-        </div>
-      </div>
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <span class="section-label">03 — GET IN TOUCH</span>
+      <h2>Have something interesting in mind?</h2>
+      <!-- TODO: replace YOUR_EMAIL_HERE with your real email address -->
+      <a href="mailto:skele.m.002@gmail.com">
+        LET'S TALK ↗
+      </a>
     </section>
 
-    <section class="section-wrap contact-section" id="contact">
-      <div class="contact-card"><span class="section-index">04 / CONTACT</span><h2>Have something<br>in <span class="gradient-text">mind?</span></h2><p>Got an idea, spotted something interesting, or just want to say hello? Find me online.</p><div class="contact-links"><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub <span>↗</span></a><a href="https://discord.com/" target="_blank" rel="noreferrer">Discord <span>↗</span></a><a href="mailto:hello@example.com">Email <span>↗</span></a></div><small class="edit-hint">Remember to replace these links with your own.</small></div>
-    </section>
   </main>
 
-  <footer class="footer section-wrap"><a class="brand" href="#home"><span class="brand-mark">S</span><span>Skele<span class="accent">GG</span><i>.</i></span></a><span>Made with curiosity <span class="accent">✳</span></span><span>© <span id="year"></span> SkeleGG</span></footer>
+  <footer class="footer">
+    <span>© 2026 SkeleGG</span>
+    <span>BUILT WITH CURIOSITY.</span>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
+
 </body>
 </html>
