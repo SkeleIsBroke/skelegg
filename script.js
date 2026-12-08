@@ -36,17 +36,15 @@ const PROJECTS = [
 document.addEventListener("DOMContentLoaded", () => {
 
   // 1. FAKE "404" INTRO
-  // The CSS plays the whole sequence (error page -> glitch -> fade out).
-  // It only starts after the visitor picks an option on the flashing-lights
-  // warning (the small script in index.html adds .intro-go and fires the
-  // "intro-go" event). This part fills in the real address, sets a "404"
-  // tab title while the intro plays, and removes the overlay afterwards.
-  const root = document.documentElement;
+  // The CSS plays the whole sequence (error page -> glitch -> fade out) as
+  // soon as the page opens. This part fills in the real address, sets a
+  // "404" tab title while the intro plays, and removes the overlay after.
   const loader = document.querySelector("#loader");
   let introDone = !loader;
 
   if (loader) {
     const originalTitle = document.title;
+    document.title = "404 Not Found";
 
     const errorUrl = document.querySelector("#error-url");
     if (errorUrl) errorUrl.textContent = location.href.split("#")[0];
@@ -67,24 +65,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    const onIntroStart = () => {
-      // "Skip" was chosen: no intro at all
-      if (root.classList.contains("intro-skip")) {
-        removeLoader();
-        return;
-      }
-
-      document.title = "404 Not Found";
-
-      // Safety net in case the animation event never fires
-      setTimeout(removeLoader, 12000);
-    };
-
-    if (root.classList.contains("intro-go")) {
-      onIntroStart();
-    } else {
-      document.addEventListener("intro-go", onIntroStart, { once: true });
-    }
+    // Safety net in case the animation event never fires
+    setTimeout(removeLoader, 12000);
   }
 
 
