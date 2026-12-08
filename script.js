@@ -11,7 +11,7 @@ const PROJECTS = [
     title: "Once Human Timer",
     description: "Live countdowns for loot, daily and weekly resets and Echo War, synced to server time with sound alerts.",
     tags: ["Once Human", "Timer", "JavaScript"],
-    link: "/once-human/timer"
+    link: "/once-human/event-timer"
   },
   {
     title: "Project Two",
