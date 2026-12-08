@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // Safety net in case the animation event never fires
-    setTimeout(removeLoader, 5000);
+    setTimeout(removeLoader, 12000);
   }
 
 
