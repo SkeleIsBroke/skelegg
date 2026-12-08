@@ -150,33 +150,9 @@ document.addEventListener("DOMContentLoaded", () => {
         updateTimers();
     }
 
-
-// =====================================
-// AUDIO SYSTEM
-// =====================================
-
-const dingSound = new Audio("ding.mp3");
-dingSound.preload = "auto";
-dingSound.volume = 1;
-
-function playBeep(double = false) {
-
-    function playOnce() {
-        const sound = dingSound.cloneNode();
-        sound.volume = 1;
-
-        sound.play().catch(error => {
-            console.error("Audio playback error:", error);
-        });
-    }
-
-    playOnce();
-
-    if (double) {
-        setTimeout(playOnce, 350);
-    }
-}
-
+    // =====================================
+    // AUDIO SYSTEM
+    // =====================================
 
     let audioContext;
 
@@ -238,6 +214,48 @@ function playBeep(double = false) {
     }
 
     // =====================================
+    // CUSTOM SOUND FILES
+    // Put your own files in assets/sounds/ and set the paths here.
+    // If a file is missing or can't play, the built-in beep is used.
+    // =====================================
+
+    const SOUND_FILES = {
+        warning: "assets/sounds/warning.mp3",   // 5-minute warning
+        start: "assets/sounds/start.mp3"        // event starts
+    };
+
+    const SOUND_VOLUME = 1;                      // 0 (silent) to 1 (full)
+
+    const audioFiles = {};
+
+    Object.entries(SOUND_FILES).forEach(([name, src]) => {
+
+        const audio = new Audio(src);
+
+        audio.preload = "auto";
+        audio.volume = SOUND_VOLUME;
+
+        audioFiles[name] = audio;
+    });
+
+    function playSound(name) {
+
+        const audio = audioFiles[name];
+
+        if (!audio) {
+            playBeep(name === "start");
+            return;
+        }
+
+        audio.currentTime = 0;
+
+        audio.play().catch(() => {
+            // File missing, unsupported, or blocked: use the beep instead
+            playBeep(name === "start");
+        });
+    }
+
+    // =====================================
     // SOUND SETTINGS
     // =====================================
 
@@ -264,7 +282,7 @@ function playBeep(double = false) {
             updateSoundButton();
 
             if (soundEnabled) {
-                playBeep();
+                playSound("warning");
             }
 
         });
@@ -273,7 +291,7 @@ function playBeep(double = false) {
     if (testSound) {
 
         testSound.addEventListener("click", () => {
-            playBeep(true);
+            playSound("start");
         });
 
     }
@@ -478,7 +496,7 @@ function playBeep(double = false) {
 
             alerted.add(warningKey);
 
-            playBeep();
+            playSound("warning");
         }
 
         // Event starts
@@ -490,7 +508,7 @@ function playBeep(double = false) {
 
             alerted.add(startKey);
 
-            playBeep(true);
+            playSound("start");
         }
     }
 
