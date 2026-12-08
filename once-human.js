@@ -16,9 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const alerted = new Set();
 
-    // -------------------------------------
+    // =====================================
     // AUDIO SYSTEM
-    // -------------------------------------
+    // =====================================
 
     let audioContext;
 
@@ -39,7 +39,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 audioContext.resume();
             }
 
-            const playTone = (startTime) => {
+            function playTone(startTime) {
 
                 const oscillator = audioContext.createOscillator();
                 const gain = audioContext.createGain();
@@ -48,10 +48,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 oscillator.frequency.value = 880;
 
                 gain.gain.setValueAtTime(0.0001, startTime);
+
                 gain.gain.exponentialRampToValueAtTime(
                     0.25,
                     startTime + 0.02
                 );
+
                 gain.gain.exponentialRampToValueAtTime(
                     0.0001,
                     startTime + 0.25
@@ -62,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                 oscillator.start(startTime);
                 oscillator.stop(startTime + 0.27);
-            };
+            }
 
             const now = audioContext.currentTime;
 
@@ -77,45 +79,53 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // -------------------------------------
+    // =====================================
     // SOUND SETTINGS
-    // -------------------------------------
+    // =====================================
 
     function updateSoundButton() {
+
+        if (!soundToggle) return;
 
         soundToggle.textContent = soundEnabled
             ? "Disable Sound"
             : "Enable Sound";
+    }
+
+    if (soundToggle) {
+
+        soundToggle.addEventListener("click", () => {
+
+            soundEnabled = !soundEnabled;
+
+            localStorage.setItem(
+                "oh-sound-enabled",
+                soundEnabled
+            );
+
+            updateSoundButton();
+
+            if (soundEnabled) {
+                playBeep();
+            }
+
+        });
 
     }
 
-    soundToggle.addEventListener("click", () => {
+    if (testSound) {
 
-        soundEnabled = !soundEnabled;
+        testSound.addEventListener("click", () => {
+            playBeep(true);
+        });
 
-        localStorage.setItem(
-            "oh-sound-enabled",
-            soundEnabled
-        );
-
-        updateSoundButton();
-
-        if (soundEnabled) {
-            playBeep();
-        }
-
-    });
-
-    testSound.addEventListener("click", () => {
-        playBeep(true);
-    });
+    }
 
     updateSoundButton();
 
-    // -------------------------------------
-    // TIME CALCULATIONS
-    // All schedules use UTC.
-    // -------------------------------------
+    // =====================================
+    // UTC RESET CALCULATIONS
+    // =====================================
 
     function nextLootReset(now) {
 
@@ -129,12 +139,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const elapsed = now - midnight;
 
-        const next =
-            midnight +
+        return midnight +
             (Math.floor(elapsed / (4 * HOUR)) + 1) *
             (4 * HOUR);
-
-        return next;
     }
 
     function nextDailyReset(now) {
@@ -177,30 +184,69 @@ document.addEventListener("DOMContentLoaded", () => {
         return next;
     }
 
-    function nextCortexDrop(now) {
+    // =====================================
+    // ECHO WAR SCHEDULE
+    // Nepal Time: UTC+5:45
+    //
+    // Starts: 10:45 NPT
+    // Duration: 30 minutes
+    // Cooldown: 30 minutes
+    // Repeats every 60 minutes
+    // =====================================
 
-        // Next full UTC hour
-        let next = Math.floor(now / HOUR) * HOUR + HOUR;
+    function getEchoWar(now) {
 
-        // Eligible hours: 08:00 through 23:00 UTC
-        for (let i = 0; i < 48; i++) {
+        const nepalNow = new Date(
+            now + (5 * HOUR) + (45 * MINUTE)
+        );
 
-            const hour = new Date(next).getUTCHours();
+        const startMinutes = 10 * 60 + 45;
+        const cycleMinutes = 60;
+        const durationMinutes = 30;
 
-            if (hour >= 8 && hour <= 23) {
-                return next;
-            }
+        const currentMinutes =
+            nepalNow.getUTCHours() * 60 +
+            nepalNow.getUTCMinutes();
 
-            next += HOUR;
+        const currentSeconds =
+            nepalNow.getUTCSeconds() * 1000 +
+            nepalNow.getUTCMilliseconds();
+
+        const elapsed =
+            (currentMinutes - startMinutes + 1440) % 1440;
+
+        const cyclePosition = elapsed % cycleMinutes;
+
+        let status;
+        let remaining;
+
+        if (cyclePosition < durationMinutes) {
+
+            status = "ongoing";
+
+            remaining =
+                (durationMinutes - cyclePosition) * MINUTE
+                - currentSeconds;
+
+        } else {
+
+            status = "cooldown";
+
+            remaining =
+                (cycleMinutes - cyclePosition) * MINUTE
+                - currentSeconds;
 
         }
 
-        return next;
+        return {
+            status,
+            remaining: Math.max(0, remaining)
+        };
     }
 
-    // -------------------------------------
+    // =====================================
     // COUNTDOWN FORMAT
-    // -------------------------------------
+    // =====================================
 
     function formatTime(milliseconds) {
 
@@ -228,48 +274,50 @@ document.addEventListener("DOMContentLoaded", () => {
             `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
 
         return days > 0 ? `${days}d ${time}` : time;
-
     }
 
-    // -------------------------------------
-    // ALERT SYSTEM
-    // -------------------------------------
+    // =====================================
+    // SOUND ALERT SYSTEM
+    // 5-minute warning
+    // Event start notification
+    // =====================================
 
     function checkAlert(id, eventTime, remaining) {
 
         if (!soundEnabled) return;
 
-        const fiveMinuteKey = `${id}-${eventTime}-5m`;
-        const resetKey = `${id}-${eventTime}-reset`;
+        const warningKey = `${id}-${eventTime}-5m`;
+        const resetKey = `${id}-${eventTime}-start`;
 
-        // Alert 5 minutes before
+        // Five-minute warning
+
         if (
             remaining <= 5 * MINUTE &&
             remaining > 1000 &&
-            !alerted.has(fiveMinuteKey)
+            !alerted.has(warningKey)
         ) {
 
-            alerted.add(fiveMinuteKey);
-            playBeep();
+            alerted.add(warningKey);
 
+            playBeep();
         }
 
-        // Alert when reset arrives
+        // Event starts
+
         if (
             remaining <= 1000 &&
             !alerted.has(resetKey)
         ) {
 
             alerted.add(resetKey);
+
             playBeep(true);
-
         }
-
     }
 
-    // -------------------------------------
-    // TIMER ENGINE
-    // -------------------------------------
+    // =====================================
+    // STANDARD TIMERS
+    // =====================================
 
     const timers = [
         {
@@ -286,17 +334,18 @@ document.addEventListener("DOMContentLoaded", () => {
             id: "weekly",
             element: "weekly-timer",
             getNext: nextWeeklyReset
-        },
-        {
-            id: "cortex",
-            element: "cortex-timer",
-            getNext: nextCortexDrop
         }
     ];
+
+    // =====================================
+    // UPDATE ALL TIMERS
+    // =====================================
 
     function updateTimers() {
 
         const now = Date.now();
+
+        // Standard reset timers
 
         timers.forEach(timer => {
 
@@ -319,11 +368,54 @@ document.addEventListener("DOMContentLoaded", () => {
 
         });
 
+        // =================================
+        // ECHO WAR TIMER
+        // =================================
+
+        const echoTimer =
+            document.getElementById("echo-timer");
+
+        const echoStatus =
+            document.getElementById("echo-status");
+
+        if (echoTimer && echoStatus) {
+
+            const echo = getEchoWar(now);
+
+            echoTimer.textContent =
+                formatTime(echo.remaining);
+
+            if (echo.status === "ongoing") {
+
+                echoStatus.textContent =
+                    "Echo War Ongoing — Time Remaining";
+
+                echoStatus.style.color = "#27d17f";
+
+            } else {
+
+                echoStatus.textContent =
+                    "Cooldown — Time Until Next Echo War";
+
+                echoStatus.style.color = "#f4822a";
+
+            }
+
+            // Alert when the current phase ends.
+            // During cooldown this signals the next start.
+            const echoPhaseEnd = now + echo.remaining;
+
+            checkAlert(
+                "echo",
+                echoPhaseEnd,
+                echo.remaining
+            );
+        }
     }
 
-    // -------------------------------------
-    // START
-    // -------------------------------------
+    // =====================================
+    // START TIMER ENGINE
+    // =====================================
 
     updateTimers();
 
