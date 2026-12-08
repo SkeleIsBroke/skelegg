@@ -8,10 +8,10 @@
 // ----------------------------------------
 const PROJECTS = [
   {
-    title: "Project One",
-    description: "A short description of what this project is and why you made it.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    link: ""
+    title: "Once Human Timer",
+    description: "Live countdowns for loot, daily and weekly resets and Echo War, synced to server time with sound alerts.",
+    tags: ["Once Human", "Timer", "JavaScript"],
+    link: "/once-human/timer"
   },
   {
     title: "Project Two",
@@ -102,8 +102,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (project.link) {
         card.href = project.link;
-        card.target = "_blank";
-        card.rel = "noopener noreferrer";
+
+        // Links to other sites open in a new tab; pages on this site
+        // open in the same tab
+        if (/^https?:\/\//i.test(project.link)) {
+          card.target = "_blank";
+          card.rel = "noopener noreferrer";
+        }
       }
 
       const title = document.createElement("h3");
