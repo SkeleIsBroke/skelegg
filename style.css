@@ -42,37 +42,151 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* LOADER */
+/* LOADER — fake "404" browser error that glitches away.
+   Timeline: 0s error page -> 1.0s "Reload" pressed -> 1.3s glitch (1.1s)
+             -> 2.4s slow fade out (1s) -> hero text slides in from the right */
 
 .loader {
   position: fixed;
   inset: 0;
   z-index: 999;
-  background: var(--foreground);
-  color: var(--background);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-  animation: loaderExit 0.8s 1.8s forwards;
+  padding: 0 8%;
+  overflow: hidden;
+  background: #fff;
+  color: #5f6368;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  animation: loaderExit 1s 2.4s forwards;
 }
 
-.loader-logo {
-  font-size: 3rem;
-  font-weight: 700;
-  letter-spacing: -3px;
+/* scanlines + colored bar, only visible while glitching */
+.loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.07) 0 1px,
+    transparent 1px 3px
+  );
+  opacity: 0;
+  animation: scanlines 1.1s steps(1, end) 1.3s forwards;
 }
 
-.loader-logo span,
-.logo span {
-  color: var(--accent);
+.loader::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 20%;
+  height: 12%;
+  background: linear-gradient(90deg, rgba(255, 45, 85, 0.28), rgba(0, 229, 255, 0.28));
+  opacity: 0;
+  animation: glitchBar 1.1s steps(1, end) 1.3s forwards;
 }
 
-.loader-text {
-  font: 10px var(--font-mono);
-  letter-spacing: 3px;
-  color: #aaa;
+.error-page {
+  position: relative;
+  width: min(600px, 100%);
+  animation:
+    glitchShake 1.1s steps(1, end) 1.3s forwards,
+    rgbSplit 1.1s steps(1, end) 1.3s forwards;
+}
+
+.error-icon {
+  margin-bottom: 24px;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: -2px;
+  color: #9aa0a6;
+}
+
+.error-title {
+  margin-bottom: 16px;
+  font-size: 24px;
+  font-weight: 500;
+  color: #202124;
+}
+
+.error-text,
+.error-url,
+.error-code {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.error-url {
+  word-break: break-all;
+}
+
+.error-code {
+  margin-top: 18px;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: #80868b;
+}
+
+.error-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 9px 22px;
+  border-radius: 18px;
+  background: #1a73e8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  animation: pressButton 0.3s 1s both;
+}
+
+@keyframes pressButton {
+  50% {
+    transform: scale(0.93);
+    background: #1557b0;
+  }
+}
+
+@keyframes glitchShake {
+  0%   { transform: none; filter: none; clip-path: inset(0); }
+  8%   { transform: translate(6px, -2px) skewX(4deg); filter: hue-rotate(90deg) contrast(1.6); clip-path: inset(10% 0 55% 0); }
+  16%  { transform: translate(-10px, 3px) skewX(-6deg); filter: invert(1); clip-path: inset(60% 0 8% 0); }
+  24%  { transform: translate(4px, 0); filter: none; clip-path: inset(0); }
+  32%  { transform: translate(-6px, 2px) skewX(3deg); filter: hue-rotate(-60deg) saturate(3); clip-path: inset(30% 0 30% 0); }
+  40%  { transform: translate(12px, -3px) skewX(-8deg); filter: invert(1) contrast(1.4); clip-path: inset(5% 0 70% 0); }
+  48%  { transform: none; filter: none; clip-path: inset(0); }
+  56%  { transform: translate(-8px, 0) scaleY(1.04); filter: contrast(2); clip-path: inset(45% 0 20% 0); }
+  64%  { transform: translate(10px, 2px) skewX(6deg); filter: hue-rotate(180deg); clip-path: inset(0); }
+  74%  { transform: translate(-14px, -2px) skewX(-10deg) scaleX(1.03); filter: invert(1); clip-path: inset(15% 0 40% 0); }
+  84%  { transform: translate(3px, 0); filter: none; clip-path: inset(0); }
+  92%  { transform: translate(-5px, 1px) skewX(2deg); filter: hue-rotate(40deg); clip-path: inset(70% 0 5% 0); }
+  100% { transform: none; filter: none; clip-path: inset(0); }
+}
+
+@keyframes rgbSplit {
+  0%   { text-shadow: -3px 0 #ff2d55, 3px 0 #00e5ff; }
+  20%  { text-shadow: none; }
+  36%  { text-shadow: 4px 0 #ff2d55, -4px 0 #00e5ff; }
+  52%  { text-shadow: none; }
+  66%  { text-shadow: -5px 0 #ff2d55, 5px 0 #00e5ff; }
+  80%  { text-shadow: 3px 0 #ff2d55, -3px 0 #00e5ff; }
+  100% { text-shadow: none; }
+}
+
+@keyframes scanlines {
+  0%   { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes glitchBar {
+  0%   { opacity: 1; top: 12%; height: 12%; }
+  15%  { top: 58%; height: 6%; }
+  30%  { top: 30%; height: 16%; }
+  45%  { opacity: 0; }
+  55%  { opacity: 1; top: 75%; height: 9%; }
+  70%  { top: 8%; height: 5%; }
+  85%  { top: 48%; height: 18%; }
+  100% { opacity: 0; }
 }
 
 @keyframes loaderExit {
@@ -81,6 +195,10 @@ button:focus-visible {
     visibility: hidden;
     pointer-events: none;
   }
+}
+
+.logo span {
+  color: var(--accent);
 }
 
 /* HEADER */
@@ -231,12 +349,12 @@ button:focus-visible {
   animation: slideInRight 1.1s cubic-bezier(.2, .7, .2, 1) backwards;
 }
 
-.hero-top         { animation-delay: 1.9s; }
-.hero-eyebrow     { animation-delay: 2.0s; }
-.hero-title       { animation-delay: 2.1s; }
-.hero-description { animation-delay: 2.3s; }
-.hero-button      { animation-delay: 2.45s; }
-.hero-bottom      { animation-delay: 2.6s; }
+.hero-top         { animation-delay: 2.8s; }
+.hero-eyebrow     { animation-delay: 2.9s; }
+.hero-title       { animation-delay: 3s; }
+.hero-description { animation-delay: 3.2s; }
+.hero-button      { animation-delay: 3.35s; }
+.hero-bottom      { animation-delay: 3.5s; }
 
 /* SECTIONS */
 
