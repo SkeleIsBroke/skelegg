@@ -155,7 +155,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // AUDIO SYSTEM
 // =====================================
 
-const dingSound = new Audio("/once-human/ding.mp3");
+const dingSound = new Audio("ding.mp3");
 dingSound.preload = "auto";
 dingSound.volume = 1;
 
