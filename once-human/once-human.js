@@ -220,8 +220,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     const SOUND_FILES = {
-        warning: "/assets/sounds/warning.mp3",  // 5-minute warning
-        start: "/assets/sounds/start.mp3"       // event starts
+        warning: "warning.mp3",  // 5-minute warning
+        start: "start.mp3"       // event starts
     };
 
     const SOUND_VOLUME = 1;                      // 0 (silent) to 1 (full)
