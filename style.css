@@ -298,6 +298,192 @@ button:focus-visible {
   color: var(--accent);
 }
 
+/* WARNING GATE — flashing-lights warning shown before the intro.
+   The intro animations stay paused until the visitor picks an option
+   (the script in index.html adds .intro-go). Without JS nothing is paused
+   and the warning never shows. */
+
+.warning {
+  display: none;
+}
+
+.js:not(.intro-go) .warning {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-y: auto;
+  background: #0d0814;
+  color: #e9e3f3;
+  font-family: var(--font-mono);
+}
+
+html.js:not(.intro-go),
+.js:not(.intro-go) body {
+  overflow: hidden;
+}
+
+.js:not(.intro-go) .loader,
+.js:not(.intro-go) .loader *,
+.js:not(.intro-go) .loader::before,
+.js:not(.intro-go) .loader::after,
+.js:not(.intro-go) .header,
+.js:not(.intro-go) .hero-top,
+.js:not(.intro-go) .hero-eyebrow,
+.js:not(.intro-go) .hero-title,
+.js:not(.intro-go) .hero-description,
+.js:not(.intro-go) .hero-button,
+.js:not(.intro-go) .hero-bottom {
+  animation-play-state: paused;
+}
+
+.warning-box {
+  width: min(520px, 100%);
+  border: 1px solid #3b2a57;
+  background: #140c20;
+  box-shadow: 0 0 60px rgba(176, 38, 255, 0.15);
+}
+
+/* hazard tape */
+.warning-stripe {
+  height: 14px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffc400 0 14px,
+    #140c20 14px 28px
+  );
+}
+
+.warning-body {
+  padding: 32px 28px 28px;
+}
+
+.warning-sign {
+  display: block;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 0 12px rgba(255, 196, 0, 0.45));
+}
+
+.warning-kicker {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ffc400;
+}
+
+.warning-title {
+  margin-top: 10px;
+  font: 700 clamp(30px, 7vw, 44px) / 1 var(--font-main);
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.warning-text {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #a79db8;
+}
+
+.warning-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.warning-button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid #3b2a57;
+  background: transparent;
+  color: inherit;
+  font: 12px var(--font-mono);
+  letter-spacing: 1px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.warning-button small {
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  color: #8f84a3;
+}
+
+.warning-button:hover,
+.warning-button:focus-visible {
+  outline: none;
+  border-color: #b026ff;
+  background: rgba(176, 38, 255, 0.14);
+  transform: translateY(-2px);
+}
+
+.warning-button.primary {
+  border-color: #b026ff;
+  background: #b026ff;
+  color: #fff;
+}
+
+.warning-button.primary small {
+  color: #f0d9ff;
+}
+
+.warning-button.primary:hover,
+.warning-button.primary:focus-visible {
+  background: #c04bff;
+}
+
+/* SKIP: no intro, the hero still slides in quickly */
+.intro-skip {
+  --glitch-start: 0s;
+  --glitch-length: 0s;
+}
+
+.intro-skip .loader {
+  display: none;
+}
+
+/* REDUCED FLASHING: same colours, claws and eyes, but no strobing,
+   no slicing, no inversion */
+.intro-soft .prowler {
+  animation: prowlerSoft var(--glitch-length) ease-in-out var(--glitch-start) forwards;
+}
+
+.intro-soft .error-page {
+  animation: glitchSoft var(--glitch-length) ease-in-out var(--glitch-start) forwards;
+}
+
+.intro-soft .prowler-eye {
+  animation-name: eyeOpenSoft;
+}
+
+.intro-soft .loader::after {
+  display: none;
+}
+
+@keyframes prowlerSoft {
+  0%   { opacity: 0; }
+  25%  { opacity: 0.92; }
+  85%  { opacity: 0.92; }
+  100% { opacity: 0; }
+}
+
+@keyframes glitchSoft {
+  0%   { transform: none; filter: none; }
+  50%  { transform: translateX(-6px); filter: drop-shadow(5px 0 #ff2bd6) drop-shadow(-5px 0 #00e5ff); }
+  100% { transform: none; filter: none; }
+}
+
+@keyframes eyeOpenSoft {
+  from { opacity: 0; transform: scaleY(0); }
+  to   { opacity: 1; transform: scaleY(1); }
+}
+
 /* HEADER */
 
 .header {
