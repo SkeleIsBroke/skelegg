@@ -388,14 +388,14 @@ document.addEventListener("DOMContentLoaded", () => {
             if (echo.status === "ongoing") {
 
                 echoStatus.textContent =
-                    "Echo War Ongoing — Time Remaining";
-
+                    "Cooldown — Time Until Next Echo War";
+               
                 echoStatus.style.color = "#27d17f";
 
             } else {
 
                 echoStatus.textContent =
-                    "Cooldown — Time Until Next Echo War";
+                    "Echo War Ongoing — Time Remaining";
 
                 echoStatus.style.color = "#f4822a";
 
