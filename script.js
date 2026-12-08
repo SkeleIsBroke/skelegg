@@ -6,6 +6,13 @@
 // EDIT YOUR PROJECTS HERE
 // link: leave "" if the project has no page yet (card won't be clickable)
 // ----------------------------------------
+// Always start at the top when the page loads
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+window.scrollTo(0, 0);
+
 const PROJECTS = [
   {
     title: "Once Human Timer",
