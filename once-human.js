@@ -427,7 +427,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     "Cooldown — Time Until Next Echo War";
                
-                echoStatus.style.color = "#27d17f";
+                echoStatus.style.color = "#f4822a";
 
                 // Current event ends in 30 min.
                 // Next event starts 30 min after that.
@@ -441,7 +441,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
                     "Echo War Ongoing — Time Remaining";
                
-                echoStatus.style.color = "#f4822a";
+                echoStatus.style.color = "#27d17f";
 
                 nextStart =
                     now + echo.remaining;
