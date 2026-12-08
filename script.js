@@ -35,15 +35,34 @@ const PROJECTS = [
 
 document.addEventListener("DOMContentLoaded", () => {
 
-  // 1. LOADING SCREEN
-  // CSS already fades it out; this removes it from the DOM afterwards.
-  // The timeout is a fallback in case the animation event never fires.
+  // 1. FAKE "404" INTRO
+  // The CSS plays the whole sequence (error page -> glitch -> fade out).
+  // This part fills in the real address, sets a "404" tab title while the
+  // intro plays, and removes the overlay when it finishes.
   const loader = document.querySelector("#loader");
 
   if (loader) {
-    const removeLoader = () => loader.remove();
-    loader.addEventListener("animationend", removeLoader, { once: true });
-    setTimeout(removeLoader, 3500);
+    const originalTitle = document.title;
+    document.title = "404 Not Found";
+
+    const errorUrl = document.querySelector("#error-url");
+    if (errorUrl) errorUrl.textContent = location.href.split("#")[0];
+
+    const removeLoader = () => {
+      if (!loader.isConnected) return;
+      loader.remove();
+      document.title = originalTitle;
+    };
+
+    // animationend bubbles up from child elements, so check it's the loader's own
+    loader.addEventListener("animationend", (event) => {
+      if (event.target === loader && event.animationName === "loaderExit") {
+        removeLoader();
+      }
+    });
+
+    // Safety net in case the animation event never fires
+    setTimeout(removeLoader, 5000);
   }
 
 
