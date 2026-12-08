@@ -8,10 +8,11 @@
 // ----------------------------------------
 const PROJECTS = [
   {
-    title: "Project One",
-    description: "A short description of what this project is and why you made it.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    link: ""
+    title: "Once Human Timer",
+    category: "GAMING TOOL",
+    description: "Track SEA server resets and Echo War events in real time.",
+    link: "once-human.html",
+    button: "OPEN TOOL ↗"
   },
   {
     title: "Project Two",
