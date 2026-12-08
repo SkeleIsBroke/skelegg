@@ -220,8 +220,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // =====================================
 
     const SOUND_FILES = {
-        warning: "assets/sounds/warning.mp3",   // 5-minute warning
-        start: "assets/sounds/start.mp3"        // event starts
+        warning: "/assets/sounds/warning.mp3",  // 5-minute warning
+        start: "/assets/sounds/start.mp3"       // event starts
     };
 
     const SOUND_VOLUME = 1;                      // 0 (silent) to 1 (full)
@@ -234,6 +234,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
         audio.preload = "auto";
         audio.volume = SOUND_VOLUME;
+
+        audio.addEventListener("error", () => {
+            console.warn(
+                `Sound file "${src}" failed to load. ` +
+                "Open that address in the browser to check it exists."
+            );
+        });
 
         audioFiles[name] = audio;
     });
@@ -249,8 +256,14 @@ document.addEventListener("DOMContentLoaded", () => {
 
         audio.currentTime = 0;
 
-        audio.play().catch(() => {
+        audio.play().catch((error) => {
             // File missing, unsupported, or blocked: use the beep instead
+            console.warn(
+                `Could not play "${name}" (${SOUND_FILES[name]}):`,
+                error.name,
+                error.message
+            );
+
             playBeep(name === "start");
         });
     }
