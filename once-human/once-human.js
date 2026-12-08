@@ -150,9 +150,33 @@ document.addEventListener("DOMContentLoaded", () => {
         updateTimers();
     }
 
-    // =====================================
-    // AUDIO SYSTEM
-    // =====================================
+
+// =====================================
+// AUDIO SYSTEM
+// =====================================
+
+const dingSound = new Audio("/once-human/ding.mp3");
+dingSound.preload = "auto";
+dingSound.volume = 1;
+
+function playBeep(double = false) {
+
+    function playOnce() {
+        const sound = dingSound.cloneNode();
+        sound.volume = 1;
+
+        sound.play().catch(error => {
+            console.error("Audio playback error:", error);
+        });
+    }
+
+    playOnce();
+
+    if (double) {
+        setTimeout(playOnce, 350);
+    }
+}
+
 
     let audioContext;
 
