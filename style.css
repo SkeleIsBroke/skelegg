@@ -25,7 +25,7 @@
   --glitch-length: 1.6s;
 
   /* Glitch colour split (change these to re-colour the glitch) */
-  --glitch-a: #f4822a;
+  --glitch-a: #b026ff;
   --glitch-b: #00e5ff;
 }
 
