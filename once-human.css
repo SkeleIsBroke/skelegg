@@ -1,0 +1,221 @@
+
+/* =========================================
+   SKELEGG — ONCE HUMAN TIMER
+   ========================================= */
+
+:root {
+    --bg: #090909;
+    --surface: #111111;
+    --surface-hover: #191919;
+    --border: #262626;
+    --accent: #f4822a;
+    --text: #f5f5f5;
+    --muted: #888888;
+}
+
+/* RESET */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+}
+
+/* HEADER */
+
+.header {
+    height: 75px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: rgba(9, 9, 9, 0.95);
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 23px;
+    font-weight: 900;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.header nav {
+    display: flex;
+    gap: 30px;
+}
+
+.header nav a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: color 0.2s;
+}
+
+.header nav a:hover {
+    color: var(--accent);
+}
+
+/* MAIN */
+
+.container {
+    width: min(1100px, 84%);
+    margin: auto;
+}
+
+/* HERO */
+
+.hero {
+    padding: 85px 0 55px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 7vw, 70px);
+    font-weight: 900;
+    letter-spacing: -3px;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero > p:last-child {
+    color: var(--muted);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* TIMER GRID */
+
+.timer-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.timer-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 32px;
+    transition: border-color 0.25s, transform 0.25s;
+}
+
+.timer-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.timer-card h2 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+.countdown {
+    color: var(--accent);
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 2px;
+}
+
+.timer-card p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+/* SETTINGS */
+
+.settings {
+    margin: 50px 0;
+    padding: 30px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.settings h2 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.settings button {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 12px 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.settings button:hover {
+    background: var(--accent);
+    color: #000;
+    border-color: var(--accent);
+}
+
+/* FOOTER */
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+
+    .header {
+        padding: 0 5%;
+    }
+
+    .header nav {
+        gap: 15px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .hero {
+        padding: 65px 0 40px;
+    }
+
+    .timer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .timer-card {
+        padding: 25px;
+    }
+
+}
