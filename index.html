@@ -4,74 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="theme-color" content="#090909">
   <meta name="description" content="SkeleGG — A creative digital playground.">
   <meta name="author" content="SkeleGG">
 
   <title>SkeleGG</title>
 
-  <script>
-    // Intro gate. Runs before the page paints and decides whether to show the
-    // flashing-lights warning, play the intro, or skip it.
-    // It works even if script.js fails to load.
-    (function () {
-
-      // Set to true when you're done testing: visitors then only get the
-      // intro once per browser tab session (add ?intro to the URL to replay).
-      var PLAY_ONCE_PER_SESSION = false;
-
-      var root = document.documentElement;
-      root.classList.add("js");
-
-      function start(mode) {
-        if (mode === "soft") root.classList.add("intro-soft");
-        if (mode === "skip") root.classList.add("intro-skip");
-        root.classList.add("intro-go");
-
-        try {
-          if (PLAY_ONCE_PER_SESSION) sessionStorage.setItem("skelegg-intro-seen", "1");
-        } catch (e) {}
-
-        document.dispatchEvent(new Event("intro-go"));
-      }
-
-      var reduceMotion = window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      var seen = false;
-      try {
-        seen = PLAY_ONCE_PER_SESSION &&
-          sessionStorage.getItem("skelegg-intro-seen") === "1" &&
-          location.search.indexOf("intro") === -1;
-      } catch (e) {}
-
-      if (reduceMotion) {
-        // No warning needed: the reduced-motion CSS removes the animation
-        root.classList.add("intro-go");
-      } else if (seen) {
-        root.classList.add("intro-go", "intro-skip");
-      }
-
-      document.addEventListener("click", function (event) {
-        var button = event.target.closest && event.target.closest("[data-intro]");
-        if (button) start(button.getAttribute("data-intro"));
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && !root.classList.contains("intro-go")) {
-          start("skip");
-        }
-      });
-
-      document.addEventListener("DOMContentLoaded", function () {
-        var first = document.querySelector("[data-intro='full']");
-        if (first && !root.classList.contains("intro-go")) first.focus();
-      });
-
-    })();
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,41 +21,7 @@
 
 <body>
 
-  <!-- Flashing-lights warning: shown first, the intro starts after a choice -->
-  <div class="warning" id="warning" role="dialog" aria-modal="true" aria-labelledby="warning-title">
-    <div class="warning-box">
-      <div class="warning-stripe"></div>
-      <div class="warning-body">
-        <svg class="warning-sign" viewBox="0 0 64 56" width="64" height="56" aria-hidden="true">
-          <path d="M32 5 L60 51 H4 Z" fill="none" stroke="#ffc400" stroke-width="4" stroke-linejoin="round"/>
-          <path d="M32 22 V35" stroke="#ffc400" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="32" cy="43.5" r="3" fill="#ffc400"/>
-        </svg>
-
-        <p class="warning-kicker">PHOTOSENSITIVITY WARNING</p>
-        <h2 class="warning-title" id="warning-title">Flashing lights ahead</h2>
-        <p class="warning-text">
-          This intro has fast flashing and strobing glitch effects. It may
-          trigger seizures for people with photosensitive epilepsy.
-          Yes, it's intense. On purpose.
-        </p>
-
-        <div class="warning-actions">
-          <button type="button" class="warning-button primary" data-intro="full">
-            PLAY INTRO <small>full glitch</small>
-          </button>
-          <button type="button" class="warning-button" data-intro="soft">
-            REDUCED FLASHING <small>same vibe, no strobing</small>
-          </button>
-          <button type="button" class="warning-button" data-intro="skip">
-            SKIP <small>straight to the site</small>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Intro: fake "404 page not found" browser error that glitches away -->
+  <!-- Intro: fake dark "404 page not found" browser error that glitches away -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="error-page">
       <div class="error-icon">:(</div>
@@ -125,15 +30,6 @@
       <p class="error-url" id="error-url">https://skelegg-redesign.pages.dev/</p>
       <p class="error-code">HTTP ERROR 404</p>
       <span class="error-button">Reload</span>
-    </div>
-
-    <!-- Purple "multiverse glitch" layer: blackout flashes, glowing eyes, claw slashes -->
-    <div class="prowler" aria-hidden="true">
-      <span class="prowler-eye prowler-eye-left"></span>
-      <span class="prowler-eye prowler-eye-right"></span>
-      <span class="prowler-slash slash-1"></span>
-      <span class="prowler-slash slash-2"></span>
-      <span class="prowler-slash slash-3"></span>
     </div>
   </div>
 
