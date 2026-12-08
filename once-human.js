@@ -372,10 +372,10 @@ document.addEventListener("DOMContentLoaded", () => {
     // ECHO WAR
     // Kathmandu Time (UTC+5:45)
     //
-    // 10:45 - 11:15  ONGOING
-    // 11:15 - 11:45  COOLDOWN
-    // 11:45 - 12:15  ONGOING
-    // 12:15 - 12:45  COOLDOWN
+    // 10:15 - 10:45  ONGOING
+    // 10:45 - 11:15  COOLDOWN
+    // 11:15 - 11:45  ONGOING
+    // 11:45 - 12:15  COOLDOWN
     //
     // Repeats every hour.
     // =====================================
@@ -384,7 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const nepalTime = new Date(now + NPT_OFFSET);
 
-        const startMinutes = 10 * 60 + 45;
+        const startMinutes = 10 * 60 + 15;
 
         const cycleMinutes = 60;
 
