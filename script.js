@@ -18,7 +18,7 @@ const PROJECTS = [
     title: "Once Human Timer",
     category: "GAMING TOOL",
     description: "Track SEA server resets and Echo War events in real time.",
-    link: "once-human/once-human.html",
+    link: "once-human/event-timer.html",
     button: "OPEN TOOL ↗"
   },
   {
