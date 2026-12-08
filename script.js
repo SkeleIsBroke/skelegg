@@ -40,6 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // This part fills in the real address, sets a "404" tab title while the
   // intro plays, and removes the overlay when it finishes.
   const loader = document.querySelector("#loader");
+  let introDone = !loader;
 
   if (loader) {
     const originalTitle = document.title;
@@ -52,6 +53,9 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!loader.isConnected) return;
       loader.remove();
       document.title = originalTitle;
+
+      introDone = true;
+      document.dispatchEvent(new Event("intro-done"));
     };
 
     // animationend bubbles up from child elements, so check it's the loader's own
@@ -127,13 +131,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
   // 4. CUSTOM CURSOR
+  // The normal cursor is used during the 404 intro. The ring + dot take
+  // over once the intro is gone and the page is visible.
   const finePointer = window.matchMedia(
     "(hover: hover) and (pointer: fine)"
   ).matches;
 
   if (finePointer) {
-    document.documentElement.classList.add("has-custom-cursor");
-
     const cursor = document.createElement("div");
     const cursorRing = document.createElement("div");
 
@@ -146,36 +150,46 @@ document.addEventListener("DOMContentLoaded", () => {
     let mouseY = 0;
     let ringX = 0;
     let ringY = 0;
-    let started = false;
+    let hasMoved = false;
+    let enabled = false;
+    let shown = false;
+
+    function showCursor() {
+      if (!enabled || !hasMoved || shown) return;
+
+      shown = true;
+
+      // Snap the ring to the pointer (no fly-in from the corner)
+      ringX = mouseX;
+      ringY = mouseY;
+
+      cursor.classList.add("visible");
+      cursorRing.classList.add("visible");
+    }
+
+    function enableCursor() {
+      enabled = true;
+      document.documentElement.classList.add("has-custom-cursor");
+      showCursor();
+    }
 
     document.addEventListener("mousemove", (event) => {
       mouseX = event.clientX;
       mouseY = event.clientY;
-
-      // Snap the ring to the pointer on first move (no fly-in from the corner)
-      if (!started) {
-        ringX = mouseX;
-        ringY = mouseY;
-        started = true;
-        cursor.classList.add("visible");
-        cursorRing.classList.add("visible");
-      }
+      hasMoved = true;
 
       cursor.style.transform =
         `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+      showCursor();
     });
 
     // Hide the custom cursor when the mouse leaves the window
+    // (it comes back on the next mouse move)
     document.documentElement.addEventListener("mouseleave", () => {
+      shown = false;
       cursor.classList.remove("visible");
       cursorRing.classList.remove("visible");
-    });
-
-    document.documentElement.addEventListener("mouseenter", () => {
-      if (started) {
-        cursor.classList.add("visible");
-        cursorRing.classList.add("visible");
-      }
     });
 
     function animateCursor() {
@@ -204,6 +218,13 @@ document.addEventListener("DOMContentLoaded", () => {
         cursorRing.classList.remove("cursor-hover");
       }
     });
+
+    // Switch on after the intro (or right away if there is no intro)
+    if (introDone) {
+      enableCursor();
+    } else {
+      document.addEventListener("intro-done", enableCursor, { once: true });
+    }
   }
 
 
