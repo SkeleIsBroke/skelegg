@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Once Human Timer | SkeleGG</title>
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="once-human.css">
+
+    <script src="once-human.js" defer></script>
+</head>
+
+<body>
+
+    <header class="header">
+        <a href="index.html" class="logo">SkeleGG</a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="#timers">Timers</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+            <p class="eyebrow">SKELEGG / GAMING TOOLS</p>
+            <h1>ONCE HUMAN <span>TIMERS</span></h1>
+            <p>Track your server resets and important events.</p>
+        </section>
+
+        <section id="timers" class="timer-grid">
+
+            <article class="timer-card">
+                <h2>Loot Reset</h2>
+                <div class="countdown" id="loot-timer">--:--:--</div>
+                <p>Time until next reset</p>
+            </article>
+
+            <article class="timer-card">
+                <h2>Daily Reset</h2>
+                <div class="countdown" id="daily-timer">--:--:--</div>
+                <p>Time until next reset</p>
+            </article>
+
+            <article class="timer-card">
+                <h2>Weekly Reset</h2>
+                <div class="countdown" id="weekly-timer">--:--:--</div>
+                <p>Time until next reset</p>
+            </article>
+
+            <article class="timer-card">
+                <h2>PvP Cortex Drop</h2>
+                <div class="countdown" id="cortex-timer">--:--:--</div>
+                <p>Next scheduled event</p>
+            </article>
+
+        </section>
+
+        <section class="settings">
+            <h2>Timer Settings</h2>
+
+            <button id="sound-toggle">
+                Enable Sound
+            </button>
+
+            <button id="test-sound">
+                Test Sound
+            </button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© SkeleGG — Gaming Tools</p>
+    </footer>
+
+</body>
+</html>
