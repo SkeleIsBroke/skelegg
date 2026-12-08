@@ -5,6 +5,13 @@
    DISPLAY: LOCAL TIME (NEPAL)
    ========================================= */
 
+// Always start at the top when the page loads
+if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+}
+
+window.scrollTo(0, 0);
+
 document.addEventListener("DOMContentLoaded", () => {
 
     const HOUR = 60 * 60 * 1000;
