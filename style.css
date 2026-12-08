@@ -256,6 +256,18 @@ button:focus-visible {
   box-shadow: 0 0 10px #73a77a;
 }
 
+/* The header stays hidden until the loader has completely faded away,
+   so it fades in on the plain background colour instead of showing
+   through the fading overlay. */
+.header {
+  animation: fadeIn 1s calc(var(--glitch-start) + 2.1s) backwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
 /* HERO */
 
 .hero {
@@ -354,12 +366,12 @@ button:focus-visible {
   animation: slideInRight 1.1s cubic-bezier(.2, .7, .2, 1) backwards;
 }
 
-.hero-top         { animation-delay: calc(var(--glitch-start) + 1.5s); }
-.hero-eyebrow     { animation-delay: calc(var(--glitch-start) + 1.6s); }
-.hero-title       { animation-delay: calc(var(--glitch-start) + 1.7s); }
-.hero-description { animation-delay: calc(var(--glitch-start) + 1.9s); }
-.hero-button      { animation-delay: calc(var(--glitch-start) + 2.05s); }
-.hero-bottom      { animation-delay: calc(var(--glitch-start) + 2.2s); }
+.hero-top         { animation-delay: calc(var(--glitch-start) + 2.0s); }
+.hero-eyebrow     { animation-delay: calc(var(--glitch-start) + 2.1s); }
+.hero-title       { animation-delay: calc(var(--glitch-start) + 2.2s); }
+.hero-description { animation-delay: calc(var(--glitch-start) + 2.4s); }
+.hero-button      { animation-delay: calc(var(--glitch-start) + 2.5s); }
+.hero-bottom      { animation-delay: calc(var(--glitch-start) + 2.6s); }
 
 /* SECTIONS */
 
