@@ -11,7 +11,7 @@
 
   /* How long the fake 404 page shows before it starts to glitch.
      Raise this to keep it on screen longer. Everything else follows. */
-  --glitch-start: 2.8s;
+  --glitch-start: 2.0s;
 }
 
 * {
