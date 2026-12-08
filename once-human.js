@@ -1,12 +1,17 @@
 
 /* =========================================
    SKELEGG — ONCE HUMAN EVENT TIMER
+   SERVER: SOUTHEAST ASIA (UTC+8)
+   DISPLAY: LOCAL TIME (NEPAL)
    ========================================= */
 
 document.addEventListener("DOMContentLoaded", () => {
 
     const HOUR = 60 * 60 * 1000;
     const MINUTE = 60 * 1000;
+
+    const SEA_OFFSET = 8 * HOUR;
+    const NPT_OFFSET = 5 * HOUR + 45 * MINUTE;
 
     const soundToggle = document.getElementById("sound-toggle");
     const testSound = document.getElementById("test-sound");
@@ -110,7 +115,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
 
         });
-
     }
 
     if (testSound) {
@@ -124,7 +128,99 @@ document.addEventListener("DOMContentLoaded", () => {
     updateSoundButton();
 
     // =====================================
-    // UTC RESET CALCULATIONS
+    // COUNTDOWN FORMAT
+    // Same style as KiraKun reference
+    // HH:MM:SS
+    // 5d HH:MM:SS
+    // =====================================
+
+    function formatTime(milliseconds) {
+
+        const totalSeconds = Math.max(
+            0,
+            Math.ceil(milliseconds / 1000)
+        );
+
+        const days = Math.floor(totalSeconds / 86400);
+
+        const hours = Math.floor(
+            (totalSeconds % 86400) / 3600
+        );
+
+        const minutes = Math.floor(
+            (totalSeconds % 3600) / 60
+        );
+
+        const seconds = totalSeconds % 60;
+
+        const pad = number =>
+            String(number).padStart(2, "0");
+
+        const time =
+            `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+
+        return days > 0
+            ? `${days}d ${time}`
+            : time;
+    }
+
+    // =====================================
+    // SEA SERVER DAILY RESET
+    // Every day at 06:00 UTC+8
+    // =====================================
+
+    function nextDailyReset(now) {
+
+        const seaTime = new Date(now + SEA_OFFSET);
+
+        let next = Date.UTC(
+            seaTime.getUTCFullYear(),
+            seaTime.getUTCMonth(),
+            seaTime.getUTCDate(),
+            6, 0, 0
+        );
+
+        next -= SEA_OFFSET;
+
+        if (next <= now) {
+            next += 24 * HOUR;
+        }
+
+        return next;
+    }
+
+    // =====================================
+    // SEA SERVER WEEKLY RESET
+    // Monday at 06:00 UTC+8
+    // =====================================
+
+    function nextWeeklyReset(now) {
+
+        const seaTime = new Date(now + SEA_OFFSET);
+
+        const day = seaTime.getUTCDay();
+
+        const daysUntilMonday = (8 - day) % 7;
+
+        let next = Date.UTC(
+            seaTime.getUTCFullYear(),
+            seaTime.getUTCMonth(),
+            seaTime.getUTCDate() + daysUntilMonday,
+            6, 0, 0
+        );
+
+        next -= SEA_OFFSET;
+
+        if (next <= now) {
+            next += 7 * 24 * HOUR;
+        }
+
+        return next;
+    }
+
+    // =====================================
+    // LOOT RESET
+    // Every 4 hours (UTC)
     // =====================================
 
     function nextLootReset(now) {
@@ -144,73 +240,35 @@ document.addEventListener("DOMContentLoaded", () => {
             (4 * HOUR);
     }
 
-    function nextDailyReset(now) {
-
-        const utc = new Date(now);
-
-        let next = Date.UTC(
-            utc.getUTCFullYear(),
-            utc.getUTCMonth(),
-            utc.getUTCDate(),
-            6, 0, 0
-        );
-
-        if (next <= now) {
-            next += 24 * HOUR;
-        }
-
-        return next;
-    }
-
-    function nextWeeklyReset(now) {
-
-        const utc = new Date(now);
-
-        const day = utc.getUTCDay();
-
-        const daysUntilMonday = (8 - day) % 7;
-
-        let next = Date.UTC(
-            utc.getUTCFullYear(),
-            utc.getUTCMonth(),
-            utc.getUTCDate() + daysUntilMonday,
-            6, 0, 0
-        );
-
-        if (next <= now) {
-            next += 7 * 24 * HOUR;
-        }
-
-        return next;
-    }
-
     // =====================================
-    // ECHO WAR SCHEDULE
-    // Nepal Time: UTC+5:45
+    // ECHO WAR
+    // Kathmandu Time (UTC+5:45)
     //
-    // Starts: 10:45 NPT
-    // Duration: 30 minutes
-    // Cooldown: 30 minutes
-    // Repeats every 60 minutes
+    // 10:45 - 11:15  ONGOING
+    // 11:15 - 11:45  COOLDOWN
+    // 11:45 - 12:15  ONGOING
+    // 12:15 - 12:45  COOLDOWN
+    //
+    // Repeats every hour.
     // =====================================
 
     function getEchoWar(now) {
 
-        const nepalNow = new Date(
-            now + (5 * HOUR) + (45 * MINUTE)
-        );
+        const nepalTime = new Date(now + NPT_OFFSET);
 
         const startMinutes = 10 * 60 + 45;
+
         const cycleMinutes = 60;
+
         const durationMinutes = 30;
 
         const currentMinutes =
-            nepalNow.getUTCHours() * 60 +
-            nepalNow.getUTCMinutes();
+            nepalTime.getUTCHours() * 60 +
+            nepalTime.getUTCMinutes();
 
         const currentSeconds =
-            nepalNow.getUTCSeconds() * 1000 +
-            nepalNow.getUTCMilliseconds();
+            nepalTime.getUTCSeconds() * 1000 +
+            nepalTime.getUTCMilliseconds();
 
         const elapsed =
             (currentMinutes - startMinutes + 1440) % 1440;
@@ -245,38 +303,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     // =====================================
-    // COUNTDOWN FORMAT
-    // =====================================
-
-    function formatTime(milliseconds) {
-
-        const totalSeconds = Math.max(
-            0,
-            Math.ceil(milliseconds / 1000)
-        );
-
-        const days = Math.floor(totalSeconds / 86400);
-
-        const hours = Math.floor(
-            (totalSeconds % 86400) / 3600
-        );
-
-        const minutes = Math.floor(
-            (totalSeconds % 3600) / 60
-        );
-
-        const seconds = totalSeconds % 60;
-
-        const pad = number =>
-            String(number).padStart(2, "0");
-
-        const time =
-            `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
-
-        return days > 0 ? `${days}d ${time}` : time;
-    }
-
-    // =====================================
     // SOUND ALERT SYSTEM
     // 5-minute warning
     // Event start notification
@@ -287,9 +313,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!soundEnabled) return;
 
         const warningKey = `${id}-${eventTime}-5m`;
-        const resetKey = `${id}-${eventTime}-start`;
 
-        // Five-minute warning
+        const startKey = `${id}-${eventTime}-start`;
+
+        // 5-minute warning
 
         if (
             remaining <= 5 * MINUTE &&
@@ -306,10 +333,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
         if (
             remaining <= 1000 &&
-            !alerted.has(resetKey)
+            !alerted.has(startKey)
         ) {
 
-            alerted.add(resetKey);
+            alerted.add(startKey);
 
             playBeep(true);
         }
@@ -345,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const now = Date.now();
 
-        // Standard reset timers
+        // Standard timers
 
         timers.forEach(timer => {
 
@@ -385,36 +412,45 @@ document.addEventListener("DOMContentLoaded", () => {
             echoTimer.textContent =
                 formatTime(echo.remaining);
 
+            let nextStart;
+
             if (echo.status === "ongoing") {
-
-                echoStatus.textContent =
-                    "Cooldown — Time Until Next Echo War";
-               
-                echoStatus.style.color = "#27d17f";
-
-            } else {
 
                 echoStatus.textContent =
                     "Echo War Ongoing — Time Remaining";
 
+                echoStatus.style.color = "#27d17f";
+
+                // Current event ends in 30 min.
+                // Next event starts 30 min after that.
+
+                nextStart =
+                    now + echo.remaining + 30 * MINUTE;
+
+            } else {
+
+                echoStatus.textContent =
+                    "Cooldown — Time Until Next Echo War";
+
                 echoStatus.style.color = "#f4822a";
 
+                nextStart =
+                    now + echo.remaining;
             }
 
-            // Alert when the current phase ends.
-            // During cooldown this signals the next start.
-            const echoPhaseEnd = now + echo.remaining;
+            // Alerts only for the NEXT START,
+            // not when the current event ends.
 
             checkAlert(
                 "echo",
-                echoPhaseEnd,
-                echo.remaining
+                nextStart,
+                nextStart - now
             );
         }
     }
 
     // =====================================
-    // START TIMER ENGINE
+    // INITIALIZE
     // =====================================
 
     updateTimers();
