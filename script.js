@@ -6,20 +6,12 @@
 // EDIT YOUR PROJECTS HERE
 // link: leave "" if the project has no page yet (card won't be clickable)
 // ----------------------------------------
-// Always start at the top when the page loads
-if ("scrollRestoration" in history) {
-    history.scrollRestoration = "manual";
-}
-
-window.scrollTo(0, 0);
-
 const PROJECTS = [
   {
-    title: "Once Human Timer",
-    category: "GAMING TOOL",
-    description: "Track SEA server resets and Echo War events in real time.",
-    link: "once-human/event-timer.html",
-    button: "OPEN TOOL ↗"
+    title: "Project One",
+    description: "A short description of what this project is and why you made it.",
+    tags: ["HTML", "CSS", "JavaScript"],
+    link: ""
   },
   {
     title: "Project Two",
@@ -45,14 +37,16 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 1. FAKE "404" INTRO
   // The CSS plays the whole sequence (error page -> glitch -> fade out).
-  // This part fills in the real address, sets a "404" tab title while the
-  // intro plays, and removes the overlay when it finishes.
+  // It only starts after the visitor picks an option on the flashing-lights
+  // warning (the small script in index.html adds .intro-go and fires the
+  // "intro-go" event). This part fills in the real address, sets a "404"
+  // tab title while the intro plays, and removes the overlay afterwards.
+  const root = document.documentElement;
   const loader = document.querySelector("#loader");
   let introDone = !loader;
 
   if (loader) {
     const originalTitle = document.title;
-    document.title = "404 Not Found";
 
     const errorUrl = document.querySelector("#error-url");
     if (errorUrl) errorUrl.textContent = location.href.split("#")[0];
@@ -73,8 +67,24 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
-    // Safety net in case the animation event never fires
-    setTimeout(removeLoader, 12000);
+    const onIntroStart = () => {
+      // "Skip" was chosen: no intro at all
+      if (root.classList.contains("intro-skip")) {
+        removeLoader();
+        return;
+      }
+
+      document.title = "404 Not Found";
+
+      // Safety net in case the animation event never fires
+      setTimeout(removeLoader, 12000);
+    };
+
+    if (root.classList.contains("intro-go")) {
+      onIntroStart();
+    } else {
+      document.addEventListener("intro-go", onIntroStart, { once: true });
+    }
   }
 
 
