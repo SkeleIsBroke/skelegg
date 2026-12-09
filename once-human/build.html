@@ -100,42 +100,98 @@
             </ul>
           `)}
 
+          
           ${section("Armour", `
             <div class="detail-grid">
               ${(build.armor || []).map(item => `
-                <article class="detail-card">
-                  <h3>${escapeHTML(item.name)}</h3>
-                  <p>${escapeHTML(item.slot)} · ${escapeHTML(item.set)}</p>
-                  <p>${escapeHTML(item.bonus)}</p>
+                <article class="detail-card equipment-card">
+                  <div class="equipment-image">
+                    ${item.image ? `
+                      <img
+                        src="${escapeHTML(item.image)}"
+                        alt="${escapeHTML(item.name)}"
+                        loading="lazy"
+                        onerror="this.style.display='none';"
+                      >
+                    ` : `<span class="image-placeholder">ARMOUR</span>`}
+                  </div>
+          
+                  <div class="equipment-info">
+                    <span class="equipment-slot">${escapeHTML(item.slot)}</span>
+                    <h3>${escapeHTML(item.name)}</h3>
+                    <p>${escapeHTML(item.set)}</p>
+                    <div class="equipment-description">
+                      ${escapeHTML(item.bonus)}
+                    </div>
+                  </div>
                 </article>
               `).join("") || "<p>No armour added yet.</p>"}
             </div>
           `)}
 
+
+          
           ${section("Mods", `
             <div class="detail-grid">
               ${(build.mods || []).map(item => `
-                <article class="detail-card">
-                  <h3>${escapeHTML(item.name)}</h3>
-                  <p>${escapeHTML(item.slot)} · ${escapeHTML(item.rarity)}</p>
-                  <p>${escapeHTML(item.description)}</p>
-                  <ul>${list(item.attributes)}</ul>
+                <article class="detail-card equipment-card">
+                  <div class="equipment-image">
+                    ${item.image ? `
+                      <img
+                        src="${escapeHTML(item.image)}"
+                        alt="${escapeHTML(item.name)}"
+                        loading="lazy"
+                        onerror="this.style.display='none';"
+                      >
+                    ` : `<span class="image-placeholder">MOD</span>`}
+                  </div>
+          
+                  <div class="equipment-info">
+                    <span class="equipment-slot">${escapeHTML(item.slot)}</span>
+                    <h3>${escapeHTML(item.name)}</h3>
+                    <p>${escapeHTML(item.rarity)}</p>
+          
+                    <div class="equipment-description">
+                      ${escapeHTML(item.description)}
+                    </div>
+          
+                    <ul>${list(item.attributes)}</ul>
+                  </div>
                 </article>
               `).join("") || "<p>No mods added yet.</p>"}
             </div>
           `)}
 
+
+          
           ${section("Key Items & Deviations", `
             <div class="detail-grid">
               ${(build.keyItems || []).map(item => `
-                <article class="detail-card">
-                  <h3>${escapeHTML(item.name)}</h3>
-                  <p>${escapeHTML(item.type)}</p>
-                  <p>${escapeHTML(item.description)}</p>
+                <article class="detail-card equipment-card">
+                  <div class="equipment-image">
+                    ${item.image ? `
+                      <img
+                        src="${escapeHTML(item.image)}"
+                        alt="${escapeHTML(item.name)}"
+                        loading="lazy"
+                        onerror="this.style.display='none';"
+                      >
+                    ` : `<span class="image-placeholder">ITEM</span>`}
+                  </div>
+          
+                  <div class="equipment-info">
+                    <span class="equipment-slot">${escapeHTML(item.type)}</span>
+                    <h3>${escapeHTML(item.name)}</h3>
+          
+                    <div class="equipment-description">
+                      ${escapeHTML(item.description)}
+                    </div>
+                  </div>
                 </article>
               `).join("") || "<p>No key items added yet.</p>"}
             </div>
           `)}
+
 
           ${section("Build Guide", `
             <h3>Recommended Stats</h3>
