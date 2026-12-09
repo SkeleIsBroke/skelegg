@@ -552,4 +552,125 @@ footer .copyright {
         height: 210px;
     }
 
+   
+/* =========================================
+   SKELEGG — BUILD DETAIL PAGE
+========================================= */
+
+.build-detail {
+  width: min(1100px, 92%);
+  margin: 50px auto 100px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 30px;
+  color: #f4822a;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover {
+  color: #e8c02c;
+}
+
+.build-hero {
+  padding: 45px;
+  margin-bottom: 30px;
+  background: linear-gradient(135deg, #20232b, #15171d);
+  border: 1px solid #343944;
+  border-left: 4px solid #f4822a;
+  border-radius: 14px;
+}
+
+.build-hero h1 {
+  margin: 18px 0 12px;
+  font-size: clamp(28px, 5vw, 46px);
+  color: #fffaf6;
+}
+
+.build-hero p {
+  color: #aeb3bd;
+  line-height: 1.7;
+}
+
+.detail-section {
+  padding: 30px;
+  margin-bottom: 22px;
+  background: #1b1e25;
+  border: 1px solid #30343e;
+  border-radius: 12px;
+}
+
+.detail-section h2 {
+  margin: 0 0 22px;
+  padding-bottom: 14px;
+  color: #f4822a;
+  border-bottom: 1px solid #343944;
+  font-size: 23px;
+}
+
+.detail-section h3 {
+  margin: 18px 0 10px;
+  color: #fffaf6;
+  font-size: 17px;
+}
+
+.detail-section p,
+.detail-section li {
+  color: #b7bbc4;
+  line-height: 1.8;
+}
+
+.detail-section ul {
+  padding-left: 22px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.detail-card {
+  padding: 20px;
+  background: #242832;
+  border: 1px solid #363c48;
+  border-radius: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.detail-card:hover {
+  transform: translateY(-4px);
+  border-color: #f4822a;
+}
+
+.detail-card h3 {
+  margin-top: 0;
+}
+
+.detail-card p {
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .build-detail {
+    margin-top: 25px;
+  }
+
+  .build-hero,
+  .detail-section {
+    padding: 22px;
+  }
+
+  .detail-section h2 {
+    font-size: 20px;
+  }
+
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 }
