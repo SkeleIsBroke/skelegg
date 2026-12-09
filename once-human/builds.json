@@ -1,1 +1,86 @@
 
+{
+  "builds": [
+    {
+      "id": "sn700-crit",
+      "name": "SN700 Critical Build",
+      "weapon": "SN700",
+      "category": "Critical",
+      "playstyle": "Critical-focused",
+      "difficulty": "Intermediate",
+      "description": "A critical-focused SN700 configuration designed around critical rate and critical damage.",
+      "image": "assets/weapons/sn700.webp",
+      "featured": true,
+
+      "calibration": {
+        "name": "SN700 Calibration",
+        "type": "Critical",
+        "attributes": [
+          {
+            "name": "Critical Rate",
+            "value": "Placeholder"
+          },
+          {
+            "name": "Critical Damage",
+            "value": "Placeholder"
+          }
+        ]
+      },
+
+      "armor": [
+        {
+          "slot": "Helmet",
+          "name": "Example Helmet",
+          "set": "Example Set",
+          "image": "assets/armor/example-helmet.webp",
+          "bonus": "Example armour bonus."
+        },
+        {
+          "slot": "Mask",
+          "name": "Example Mask",
+          "set": "Example Set",
+          "image": "assets/armor/example-mask.webp",
+          "bonus": "Example mask bonus."
+        }
+      ],
+
+      "mods": [
+        {
+          "slot": "Weapon Mod",
+          "name": "Example Weapon Mod",
+          "rarity": "Legendary",
+          "description": "Example mod description.",
+          "attributes": [
+            "Example attribute 1",
+            "Example attribute 2"
+          ]
+        }
+      ],
+
+      "keyItems": [
+        {
+          "name": "Example Deviation",
+          "type": "Deviation",
+          "description": "Example key item description.",
+          "image": "assets/misc/example-deviation.webp"
+        }
+      ],
+
+      "guide": {
+        "recommendedStats": [
+          "Critical Rate",
+          "Critical Damage"
+        ],
+        "strengths": [
+          "Example strength"
+        ],
+        "weaknesses": [
+          "Example weakness"
+        ],
+        "gameplay": "Add your gameplay instructions here."
+      },
+
+      "alternatives": []
+    }
+  ]
+}
