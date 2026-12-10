@@ -1,0 +1,55 @@
+
+/* SKELEGG — SHARED CUSTOM CURSOR */
+
+.has-custom-cursor,
+.has-custom-cursor * {
+    cursor: none !important;
+}
+
+.custom-cursor,
+.custom-cursor-ring {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 10000;
+    border-radius: 50%;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0);
+}
+
+.custom-cursor.visible,
+.custom-cursor-ring.visible {
+    opacity: 1;
+}
+
+.custom-cursor {
+    width: 7px;
+    height: 7px;
+    background: #f4822a;
+    margin: -3.5px 0 0 -3.5px;
+}
+
+.custom-cursor-ring {
+    width: 35px;
+    height: 35px;
+    border: 1px solid #f4f4f5;
+    margin: -17.5px 0 0 -17.5px;
+    transition: width .25s, height .25s, margin .25s,
+                background .25s, border-color .25s;
+}
+
+.custom-cursor-ring.cursor-hover {
+    width: 55px;
+    height: 55px;
+    margin: -27.5px 0 0 -27.5px;
+    background: rgba(244, 130, 42, .15);
+    border-color: #f4822a;
+}
+
+@media (hover: none), (pointer: coarse) {
+    .custom-cursor,
+    .custom-cursor-ring {
+        display: none;
+    }
+}
