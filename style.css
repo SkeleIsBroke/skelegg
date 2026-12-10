@@ -21,7 +21,7 @@
      --glitch-start  : how long the plain 404 page shows before it glitches
      --glitch-length : how long the glitch lasts
      Then a 1s fade-out, then the hero text slides in from the right. */
-  --glitch-start: 2.8s;
+  --glitch-start: 1.5s;
   --glitch-length: 1.6s;
 
   /* Glitch colour split (change these to re-colour the glitch) */
