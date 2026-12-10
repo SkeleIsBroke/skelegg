@@ -8,10 +8,10 @@
 // ----------------------------------------
 const PROJECTS = [
   {
-    title: "Once Human Timer",
-    description: "Live countdowns for loot, daily and weekly resets and Echo War, synced to server time with sound alerts.",
-    tags: ["Once Human", "Timer", "JavaScript"],
-    link: "/once-human/event-timer"
+    title: "Once Human",
+    description: "Build your META human",
+    tags: ["Once Human", "Timers", "Builds"],
+    link: "/once-human/home"
   },
   {
     title: "Project Two",
