@@ -189,66 +189,6 @@ footer {
     font-size: 12px;
 }
 
-/* CUSTOM CURSOR
-   Same ring + dot as the home page (created by event-timer.js) */
-
-.has-custom-cursor,
-.has-custom-cursor * {
-    cursor: none !important;
-}
-
-.custom-cursor,
-.custom-cursor-ring {
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 10000;
-    border-radius: 50%;
-    opacity: 0; /* hidden until the first mouse move */
-    transform: translate3d(-100px, -100px, 0);
-}
-
-.custom-cursor.visible,
-.custom-cursor-ring.visible {
-    opacity: 1;
-}
-
-.custom-cursor {
-    width: 7px;
-    height: 7px;
-    background: var(--accent);
-    margin: -3.5px 0 0 -3.5px;
-}
-
-.custom-cursor-ring {
-    width: 35px;
-    height: 35px;
-    border: 1px solid var(--text);
-    margin: -17.5px 0 0 -17.5px;
-    transition:
-        width 0.25s,
-        height 0.25s,
-        margin 0.25s,
-        background 0.25s,
-        border-color 0.25s;
-}
-
-.custom-cursor-ring.cursor-hover {
-    width: 55px;
-    height: 55px;
-    margin: -27.5px 0 0 -27.5px; /* keeps the bigger ring centered */
-    background: rgba(244, 130, 42, 0.15);
-    border-color: var(--accent);
-}
-
-@media (hover: none), (pointer: coarse) {
-    .custom-cursor,
-    .custom-cursor-ring {
-        display: none;
-    }
-}
-
 /* RESPONSIVE */
 
 @media (max-width: 650px) {
