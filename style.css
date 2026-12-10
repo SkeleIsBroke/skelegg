@@ -292,6 +292,8 @@ button:focus-visible {
   box-shadow: 0 0 10px #73a77a;
 }
 
+document.documentElement.classList.add("intro-done");
+
 /* =========================================
    HERO
    ========================================= */
