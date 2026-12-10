@@ -2,11 +2,9 @@
 /* SKELEGG — SHARED CUSTOM CURSOR */
 
 (() => {
-    const finePointer = window.matchMedia(
-        "(hover: hover) and (pointer: fine)"
-    ).matches;
-
-    if (!finePointer) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+        return;
+    }
 
     const cursor = document.createElement("div");
     const cursorRing = document.createElement("div");
@@ -25,8 +23,19 @@
     let ringY = 0;
     let hasMoved = false;
 
+    // Only index.html waits for the intro.
+    const isLandingPage =
+        window.location.pathname.endsWith("/index.html") ||
+        window.location.pathname === "/" ||
+        !window.location.pathname.split("/").pop().includes(".");
+
+    function canShowCursor() {
+        return !isLandingPage ||
+            document.documentElement.classList.contains("intro-done");
+    }
+
     function showCursor() {
-        if (hasMoved) {
+        if (hasMoved && canShowCursor()) {
             cursor.classList.add("visible");
             cursorRing.classList.add("visible");
         }
@@ -40,24 +49,32 @@
         cursor.style.transform =
             `translate3d(${mouseX}px, ${mouseY}px, 0)`;
 
-        document.documentElement.classList.add(
-            "has-custom-cursor"
-        );
+        if (canShowCursor()) {
+            document.documentElement.classList.add("has-custom-cursor");
+        }
 
         showCursor();
     });
 
-    document.addEventListener("mouseleave", () => {
+    // Hide cursor when leaving the browser window.
+    document.documentElement.addEventListener("mouseleave", () => {
         cursor.classList.remove("visible");
         cursorRing.classList.remove("visible");
-        document.documentElement.classList.remove(
-            "has-custom-cursor"
-        );
+        document.documentElement.classList.remove("has-custom-cursor");
     });
 
-    document.addEventListener("mouseenter", () => {
-        if (hasMoved) showCursor();
-    });
+    // Show it again when returning.
+    document.documentElement.addEventListener("mouseenter", showCursor);
+
+    // Watch for the landing page intro to finish.
+    if (isLandingPage) {
+        const observer = new MutationObserver(showCursor);
+
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+    }
 
     function animateCursor() {
         ringX += (mouseX - ringX) * 0.15;
