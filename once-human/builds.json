@@ -62,20 +62,35 @@
               "name": "Caged Helmet",
               "image": "assets/armor/caged-helmet.webp",
               "mod": [
-                { "name": "Weapon Symphony", "image": "assets/mods/weapon-symphony.webp" },
-                { "name": "Momentum Up", "image": "assets/mods/momentum-up.webp" }
+                {
+                  "name": "Weapon Symphony",
+                  "image": "assets/mods/weapon-symphony.webp"
+                },
+                {
+                  "name": "Momentum Up",
+                  "image": "assets/mods/momentum-up.webp"
+                }
               ],
               "suffix": "Lunar",
-              "hide": { "name": "Lunar Rabbit Fur", "image": "assets/hides/lunar-rabbit-fur.webp" },
+              "hide": {
+                "name": "Lunar Rabbit Fur",
+                "image": "assets/hides/lunar-rabbit-fur.webp"
+              },
               "reason": "This is the Key Gear piece and the build-defining helmet. Only one Key Gear can be equipped at a time."
             },
             {
               "slot": "Mask",
               "name": "Dark Resonance Mask",
               "image": "assets/armor/dark-resonance-mask.webp",
-              "mod": { "name": "Explosive Shrapnel", "image": "assets/mods/explosive-shrapnel.webp" },
+              "mod": {
+                "name": "Explosive Shrapnel",
+                "image": "assets/mods/explosive-shrapnel.webp"
+              },
               "suffix": "Shrapnel",
-              "hide": { "name": "Starfall Cowhide", "image": "assets/hides/starfall-cowhide.webp" },
+              "hide": {
+                "name": "Starfall Cowhide",
+                "image": "assets/hides/starfall-cowhide.webp"
+              },
               "reason": "Starfall Cowhide on the mask provides additional Weapon Damage while airborne."
             },
             {
@@ -84,7 +99,10 @@
               "image": "assets/armor/dark-resonance-top.webp",
               "mod": "Any suitable mod",
               "suffix": "Lunar",
-              "hide": { "name": "Lunar Rabbit Fur", "image": "assets/hides/lunar-rabbit-fur.webp" },
+              "hide": {
+                "name": "Lunar Rabbit Fur",
+                "image": "assets/hides/lunar-rabbit-fur.webp"
+              },
               "reason": "One of the flexible non-Key Gear armor slots."
             },
             {
@@ -92,11 +110,22 @@
               "name": "Dark Resonance Bottoms",
               "image": "assets/armor/dark-resonance-bottom.webp",
               "mod": [
-                { "name": "Reload Rampage", "note": "For Silo", "image": "assets/mods/reload-rampage.webp" },
-                { "name": "Deadshot", "note": "For bossing", "image": "assets/mods/deadshot.webp" }
+                {
+                  "name": "Reload Rampage",
+                  "note": "For Silo",
+                  "image": "assets/mods/reload-rampage.webp"
+                },
+                {
+                  "name": "Deadshot",
+                  "note": "For bossing",
+                  "image": "assets/mods/deadshot.webp"
+                }
               ],
               "suffix": "Aero or Downstar",
-              "hide": { "name": "Wasteland Wolf Skin", "image": "assets/hides/wasteland-wolf-skin.webp" },
+              "hide": {
+                "name": "Wasteland Wolf Skin",
+                "image": "assets/hides/wasteland-wolf-skin.webp"
+              },
               "reason": "The Deadshot setup uses the 9-bullet magazine presets. Wasteland Wolf Skin on a top or bottom armor piece grants +20 Stamina."
             },
             {
@@ -104,20 +133,35 @@
               "name": "Treacherous Tides Gloves",
               "image": "assets/armor/treacherous-tides-gloves.webp",
               "mod": [
-                { "name": "Crit Boost", "image": "assets/mods/crit-boost.webp" },
-                { "name": "Crit Amp", "image": "assets/mods/crit-amp.webp" }
+                {
+                  "name": "Crit Boost",
+                  "image": "assets/mods/crit-boost.webp"
+                },
+                {
+                  "name": "Crit Amp",
+                  "image": "assets/mods/crit-amp.webp"
+                }
               ],
               "suffix": "Aero or Crescent",
-              "hide": { "name": "Lunar Rabbit Fur", "image": "assets/hides/lunar-rabbit-fur.webp" },
+              "hide": {
+                "name": "Lunar Rabbit Fur",
+                "image": "assets/hides/lunar-rabbit-fur.webp"
+              },
               "reason": "Part of the recommended Treacherous Tides armor combination."
             },
             {
               "slot": "Shoes",
               "name": "Treacherous Tides Shoes",
               "image": "assets/armor/treacherous-tides-shoes.webp",
-              "mod": { "name": "Rush Hour", "image": "assets/mods/rush-hour.webp" },
+              "mod": {
+                "name": "Rush Hour",
+                "image": "assets/mods/rush-hour.webp"
+              },
               "suffix": "Phantasmal or Downstar",
-              "hide": { "name": "Lunar Rabbit Fur", "image": "assets/hides/lunar-rabbit-fur.webp" },
+              "hide": {
+                "name": "Lunar Rabbit Fur",
+                "image": "assets/hides/lunar-rabbit-fur.webp"
+              },
               "reason": "Part of the recommended Treacherous Tides armor combination."
             }
           ],
@@ -141,10 +185,19 @@
               "reason": "Provides a Weapon Damage bonus."
             },
             {
-              "type": "DRINK 2 — CHOOSE ONE",
-              "name": "Stardust Mushroom Soup / Stardust Energy Drink",
-              "image": "assets/food/stardust-mushroom-soup.webp",
-              "reason": "Mushroom Soup provides Stamina and a small Shrapnel damage bonus. Energy Drink provides double jump. Choose based on the encounter and preference."
+              "type": "DRINK 2",
+              "options": [
+                {
+                  "name": "Stardust Mushroom Soup",
+                  "image": "assets/food/stardust-mushroom-soup.webp",
+                  "reason": "Provides Stamina and a small Shrapnel damage bonus."
+                },
+                {
+                  "name": "Stardust Energy Drink",
+                  "image": "assets/food/stardust-energy-drink.webp",
+                  "reason": "Provides double jump."
+                }
+              ]
             }
           ],
           "deviations": [
