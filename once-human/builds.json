@@ -103,7 +103,7 @@
             {
               "type": "FOOD 1",
               "name": "Mixed Fried Hot Dog",
-              "image": "assets/food/mixed-fried-hot-dog.webp.webp",
+              "image": "assets/food/mixed-fried-hot-dog.webp",
               "reason": "Increases damage against Bullseye-marked enemies."
             },
             {
