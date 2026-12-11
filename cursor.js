@@ -1,108 +1,148 @@
 
-/* SKELEGG — SHARED CUSTOM CURSOR */
+/* =================================
+   SKELEGG — SHARED CUSTOM CURSOR
+================================= */
 
 (() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-        return;
-    }
+    // Only run on devices with a proper mouse
+    const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
 
-    const cursor = document.createElement("div");
-    const cursorRing = document.createElement("div");
+    if (!finePointer) return;
 
-    cursor.className = "custom-cursor";
-    cursorRing.className = "custom-cursor-ring";
+    const root = document.documentElement;
 
-    cursor.setAttribute("aria-hidden", "true");
-    cursorRing.setAttribute("aria-hidden", "true");
+    // Homepage uses intro-controlled cursor.
+    // Other pages show the cursor immediately.
+    const introControlled = root.classList.contains(
+        "cursor-after-intro"
+    );
 
-    document.body.append(cursorRing, cursor);
+    let introFinished = !introControlled;
+    let hasMoved = false;
 
     let mouseX = 0;
     let mouseY = 0;
     let ringX = 0;
     let ringY = 0;
-    let hasMoved = false;
 
-    // Only index.html waits for the intro.
-    const isLandingPage =
-        window.location.pathname.endsWith("/index.html") ||
-        window.location.pathname === "/" ||
-        !window.location.pathname.split("/").pop().includes(".");
+    // Create cursor elements
+    const cursor = document.createElement("div");
+    const ring = document.createElement("div");
 
-    function canShowCursor() {
-        return !isLandingPage ||
-            document.documentElement.classList.contains("intro-done");
-    }
+    cursor.className = "custom-cursor";
+    ring.className = "custom-cursor-ring";
 
+    cursor.setAttribute("aria-hidden", "true");
+    ring.setAttribute("aria-hidden", "true");
+
+    document.body.append(ring, cursor);
+
+    // Show cursor only when allowed
     function showCursor() {
-        if (hasMoved && canShowCursor()) {
-            cursor.classList.add("visible");
-            cursorRing.classList.add("visible");
-        }
+        if (!hasMoved || !introFinished) return;
+
+        cursor.style.transform =
+            `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+        ringX = mouseX;
+        ringY = mouseY;
+
+        ring.style.transform =
+            `translate3d(${ringX}px, ${ringY}px, 0)`;
+
+        cursor.classList.add("visible");
+        ring.classList.add("visible");
+
+        root.classList.add("has-custom-cursor");
     }
 
+    // Hide cursor and restore native cursor
+    function hideCursor() {
+        cursor.classList.remove("visible");
+        ring.classList.remove("visible");
+
+        root.classList.remove("has-custom-cursor");
+    }
+
+    // Track mouse movement
     document.addEventListener("mousemove", event => {
         mouseX = event.clientX;
         mouseY = event.clientY;
         hasMoved = true;
 
-        cursor.style.transform =
-            `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-
-        if (canShowCursor()) {
-            document.documentElement.classList.add("has-custom-cursor");
+        if (introFinished) {
+            showCursor();
         }
-
-        showCursor();
     });
 
-    // Hide cursor when leaving the browser window.
-    document.documentElement.addEventListener("mouseleave", () => {
-        cursor.classList.remove("visible");
-        cursorRing.classList.remove("visible");
-        document.documentElement.classList.remove("has-custom-cursor");
-    });
+    // Hide when mouse leaves the browser window
+    document.addEventListener("mouseleave", hideCursor);
 
-    // Show it again when returning.
-    document.documentElement.addEventListener("mouseenter", showCursor);
+    // Restore when mouse returns
+    document.addEventListener("mouseenter", showCursor);
 
-    // Watch for the landing page intro to finish.
-    if (isLandingPage) {
-        const observer = new MutationObserver(showCursor);
-
-        observer.observe(document.documentElement, {
-            attributes: true,
-            attributeFilter: ["class"]
-        });
-    }
-
+    // Smooth ring animation
     function animateCursor() {
-        ringX += (mouseX - ringX) * 0.15;
-        ringY += (mouseY - ringY) * 0.15;
+        if (introFinished && hasMoved) {
+            ringX += (mouseX - ringX) * 0.15;
+            ringY += (mouseY - ringY) * 0.15;
 
-        cursorRing.style.transform =
-            `translate3d(${ringX}px, ${ringY}px, 0)`;
+            ring.style.transform =
+                `translate3d(${ringX}px, ${ringY}px, 0)`;
+        }
 
         requestAnimationFrame(animateCursor);
     }
 
     animateCursor();
 
+    // Interactive hover detection
     const interactiveSelector =
         "a, button, input, textarea, select, [role='button']";
 
-    document.addEventListener("mouseover", event => {
+    document.addEventListener("pointerover", event => {
+        if (!introFinished) return;
+
         if (event.target.closest(interactiveSelector)) {
-            cursorRing.classList.add("cursor-hover");
+            ring.classList.add("cursor-hover");
         }
     });
 
-    document.addEventListener("mouseout", event => {
+    document.addEventListener("pointerout", event => {
         const current = event.target.closest(interactiveSelector);
         const next = event.relatedTarget?.closest(interactiveSelector);
 
         if (current && current !== next) {
-            cursorRing.classList.remove("cursor-hover");
+            ring.classList.remove("cursor-hover");
         }
     });
+
+    // Watch for homepage intro completion
+    if (introControlled) {
+        const observer = new MutationObserver(() => {
+            if (root.classList.contains("intro-done")) {
+                introFinished = true;
+                observer.disconnect();
+                showCursor();
+            }
+        });
+
+        observer.observe(root, {
+            attributes: true,
+            attributeFilter: ["class"]
+        });
+
+        // In case the intro already finished
+        if (root.classList.contains("intro-done")) {
+            introFinished = true;
+            observer.disconnect();
+        }
+    }
+
+    // If intro was already finished, show on next mouse movement
+    if (introFinished && hasMoved) {
+        showCursor();
+    }
 })();
