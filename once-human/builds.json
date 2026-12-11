@@ -1,86 +1,163 @@
-
 {
   "builds": [
     {
       "id": "sn700-crit",
-      "name": "SN700 Critical Build",
-      "weapon": "SN700",
-      "category": "Critical",
-      "playstyle": "Critical-focused",
+      "title": "SN700 FINALE — Critical Build",
+      "category": "CRITICAL / SHRAPNEL",
+      "playstyle": "Critical-focused • Shrapnel",
       "difficulty": "Intermediate",
-      "description": "A critical-focused SN700 configuration designed around critical rate and critical damage.",
-      "image": "assets/weapons/sn700.webp",
-      "featured": true,
-
-      "calibration": {
-        "name": "SN700 Calibration",
-        "type": "Critical",
-        "attributes": [
-          {
-            "name": "Critical Rate",
-            "value": "Placeholder"
+      "description": "A critical-focused SN700 FINALE setup built around Bullseye marking, Shrapnel triggers and airborne damage bonuses. Select a build variant below.",
+      "variants": {
+        "lowHp": {
+          "name": "Low-HP Critical",
+          "weapons": {
+            "primary": {
+              "name": "SN700 FINALE",
+              "image": "",
+              "description": "Main damage weapon for this build.",
+              "calibration": "Rapid Sniper",
+              "substat": "Prioritise Weapon Damage over Critical Rate or Critical Damage.",
+              "reason": "This is the primary weapon. Upgrade it to 6 Stars and Tier V for maximum weapon damage."
+            },
+            "secondary": [
+              {
+                "name": "AWS.338 BULLSEYE (BINGO)",
+                "image": "",
+                "description": "Used mainly to mark enemies with Bullseye.",
+                "calibration": "Rapid Sniper",
+                "substat": "Weakspot",
+                "reason": "When switching to BINGO from another weapon, its first hit automatically triggers Bullseye. The Weakspot substat is useful but not essential for its marking role."
+              },
+              {
+                "name": "RECURVE CROSSBOW",
+                "image": "",
+                "description": "Alternative secondary weapon for applying Bullseye.",
+                "calibration": "Any viable calibration",
+                "reason": "Hitting an enemy's weakspot triggers Bullseye and grants all weapons +15% Critical Rate against that enemy for 10 seconds."
+              }
+            ],
+            "melee": {
+              "name": "KUKRI",
+              "image": "",
+              "description": "Recommended melee weapon.",
+              "reason": "Included as the melee choice for this loadout."
+            }
           },
-          {
-            "name": "Critical Damage",
-            "value": "Placeholder"
-          }
-        ]
-      },
-
-      "armor": [
-        {
-          "slot": "Helmet",
-          "name": "Example Helmet",
-          "set": "Example Set",
-          "image": "assets/armor/example-helmet.webp",
-          "bonus": "Example armour bonus."
-        },
-        {
-          "slot": "Mask",
-          "name": "Example Mask",
-          "set": "Example Set",
-          "image": "assets/armor/example-mask.webp",
-          "bonus": "Example mask bonus."
-        }
-      ],
-
-      "mods": [
-        {
-          "slot": "Weapon Mod",
-          "name": "Example Weapon Mod",
-          "rarity": "Legendary",
-          "description": "Example mod description.",
-          "attributes": [
-            "Example attribute 1",
-            "Example attribute 2"
+          "armour": [
+            {
+              "slot": "Helmet / Key Gear",
+              "name": "Caged Helmet",
+              "image": "",
+              "mod": "Weapon Symphony or Momentum Up",
+              "suffix": "Lunar",
+              "hide": "Lunar Rabbit Fur",
+              "reason": "This is the Key Gear piece and the build-defining helmet. Only one Key Gear can be equipped at a time."
+            },
+            {
+              "slot": "Mask",
+              "name": "Dark Resonance Mask",
+              "image": "",
+              "mod": "Explosive Shrapnel",
+              "suffix": "Shrapnel",
+              "hide": "Starfall Cowhide",
+              "reason": "Starfall Cowhide on the mask provides additional Weapon Damage while airborne."
+            },
+            {
+              "slot": "Top Armour",
+              "name": "Dark Resonance Vest",
+              "image": "",
+              "mod": "Any suitable mod",
+              "suffix": "Lunar",
+              "hide": "Lunar Rabbit Fur",
+              "reason": "One of the flexible non-Key Gear armour slots."
+            },
+            {
+              "slot": "Bottom Armour",
+              "name": "Dark Resonance Bottoms",
+              "image": "",
+              "mod": "Reload Rampage for Silo / Deadshot for bossing",
+              "suffix": "Aero or Downstar",
+              "hide": "Wasteland Wolf Skin",
+              "reason": "The Deadshot setup uses the 9-bullet magazine presets. Wasteland Wolf Skin on a top or bottom armour piece grants +20 Stamina."
+            },
+            {
+              "slot": "Gloves",
+              "name": "Treacherous Tides Gloves",
+              "image": "",
+              "mod": "Crit Boost or Crit Amp",
+              "suffix": "Aero or Crescent",
+              "hide": "Lunar Rabbit Fur",
+              "reason": "Part of the recommended Treacherous Tides armour combination."
+            },
+            {
+              "slot": "Shoes",
+              "name": "Treacherous Tides Shoes",
+              "image": "",
+              "mod": "Rush Hour",
+              "suffix": "Phantasmal or Downstar",
+              "hide": "Lunar Rabbit Fur",
+              "reason": "Part of the recommended Treacherous Tides armour combination."
+            }
+          ],
+          "foodBuffs": [
+            {
+              "type": "FOOD 1",
+              "name": "Mixed Fried Hot Dog",
+              "image": "",
+              "reason": "Increases damage against Bullseye-marked enemies."
+            },
+            {
+              "type": "FOOD 2",
+              "name": "Canned Meat",
+              "image": "",
+              "reason": "Provides a Shrapnel damage bonus."
+            },
+            {
+              "type": "DRINK 1",
+              "name": "Whimsy Drink",
+              "image": "",
+              "reason": "Provides a Weapon Damage bonus."
+            },
+            {
+              "type": "DRINK 2 — CHOOSE ONE",
+              "name": "Stardust Mushroom Soup / Stardust Energy Drink",
+              "image": "",
+              "reason": "Mushroom Soup provides Stamina and a small Shrapnel damage bonus. Energy Drink provides double jump. Choose based on the encounter and preference."
+            }
+          ],
+          "deviations": [
+            {
+              "name": "Butterfly's Emissary",
+              "image": "",
+              "description": "Recommended deviation. Target setup: 5/5 with the appropriate stats.",
+              "reason": "Exact stat priorities and deviation image are still to be added."
+            }
+          ],
+          "notes": [
+            {
+              "title": "Key Gear & armour flexibility",
+              "text": "Only one Key Gear item can be equipped. Keep Caged Helmet as the Key Gear. The other armour pieces can be rearranged: Dark Resonance on top and bottom with Treacherous Tides on gloves and shoes, or the reverse."
+            },
+            {
+              "title": "Armour set bonuses",
+              "text": "The four-piece Lunar Rabbit Fur set grants a hidden +20% Weakspot Damage bonus while airborne. Starfall Cowhide on the mask adds Weapon Damage while airborne. Wasteland Wolf Skin on any top or bottom armour piece grants +20 Stamina."
+            },
+            {
+              "title": "Upgrade priorities",
+              "text": "For critical and weakspot builds, prioritise upgrading the main weapon to 6 Stars and Tier V. Weapon tier increases weapon damage. Armour tier increases player HP and Pollution Resistance."
+            },
+            {
+              "title": "Shrapnel & airborne damage",
+              "text": "Hitting weakspots triggers Shrapnel. After triggering Shrapnel at least three times, the final bullet echoes and deals massive damage; the hits do not need to be on the same enemy. Jumping and shooting deals more damage."
+            },
+            {
+              "title": "Bullseye",
+              "text": "Bullseye marks enemies so you deal more damage to them. Use BINGO or the Recurve Crossbow to apply the mark, then switch back to SN700 FINALE for your main damage."
+            }
           ]
-        }
-      ],
-
-      "keyItems": [
-        {
-          "name": "Example Deviation",
-          "type": "Deviation",
-          "description": "Example key item description.",
-          "image": "assets/misc/example-deviation.webp"
-        }
-      ],
-
-      "guide": {
-        "recommendedStats": [
-          "Critical Rate",
-          "Critical Damage"
-        ],
-        "strengths": [
-          "Example strength"
-        ],
-        "weaknesses": [
-          "Example weakness"
-        ],
-        "gameplay": "Add your gameplay instructions here."
-      },
-
-      "alternatives": []
+        },
+        "highHp": null
+      }
     }
   ]
 }

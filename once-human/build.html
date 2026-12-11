@@ -1,236 +1,38 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Build Details | SkeleGG</title>
-  <meta name="description" content="Once Human build details on SkeleGG.">
-
+  <title>SN700 FINALE — SkeleGG</title>
   <link rel="icon" href="../favicon.svg">
   <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="build-variants.css">
   <link rel="stylesheet" href="../cursor.css">
-  
   <script src="../cursor.js" defer></script>
-
+  <script src="build-page.js" defer></script>
 </head>
-
 <body>
-
   <header class="navbar">
-    <a href="home.html" class="logo">SkeleGG</a>
-    <nav>
-      <a href="home.html">Build Library</a>
+    <a class="logo" href="../index.html">Skele<span>GG</span></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="../index.html">Home</a>
+      <a href="index.html" class="active">Builds</a>
+      <a href="../index.html#about">About</a>
     </nav>
+    <span class="game-label">ONCE HUMAN</span>
   </header>
 
-  <main class="build-detail">
-
-    <a href="home.html" class="back-link">← Back to Builds</a>
-
-    <div id="build-content">
+  <main class="build-detail build-page">
+    <a class="back-link" href="index.html">← Back to Build Library</a>
+    <div id="build-content" aria-live="polite">
       <p class="loading-message">Loading build...</p>
     </div>
-
   </main>
 
   <footer>
-    <p>© 2026 SkeleGG. Built for gamers.</p>
+    <a class="logo" href="../index.html">Skele<span>GG</span></a>
+    <p>Build smarter. Play harder.</p>
+    <p class="copyright">© SkeleGG. Once Human is a trademark of its respective owner.</p>
   </footer>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      const container = document.getElementById("build-content");
-
-      const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-      })[char]);
-
-      const params = new URLSearchParams(window.location.search);
-      const buildId = params.get("id");
-
-      try {
-        const response = await fetch("builds.json");
-
-        if (!response.ok) {
-          throw new Error("Could not load build database.");
-        }
-
-        const data = await response.json();
-        const build = data.builds.find(item => item.id === buildId);
-
-        if (!build) {
-          container.innerHTML = "<h2>Build not found</h2><p>This build may have been removed or the link is invalid.</p>";
-          return;
-        }
-
-        const list = items => (items || []).map(item =>
-          `<li>${escapeHTML(item)}</li>`
-        ).join("");
-
-        const section = (title, content) => `
-          <section class="detail-section">
-            <h2>${title}</h2>
-            ${content}
-          </section>
-        `;
-
-        container.innerHTML = `
-          <section class="build-hero">
-            <span class="build-tag">${escapeHTML(build.weapon)}</span>
-            <span class="build-tag">${escapeHTML(build.category)}</span>
-
-            <h1>${escapeHTML(build.name)}</h1>
-            <p>${escapeHTML(build.description)}</p>
-
-            <p>
-              Playstyle: ${escapeHTML(build.playstyle || "Not specified")}
-              · Difficulty: ${escapeHTML(build.difficulty || "Not specified")}
-            </p>
-          </section>
-
-          ${section("Calibration", `
-            <h3>${escapeHTML(build.calibration?.name || "Not specified")}</h3>
-            <p>${escapeHTML(build.calibration?.type || "")}</p>
-            <ul>
-              ${(build.calibration?.attributes || []).map(attribute =>
-                `<li>${escapeHTML(attribute.name)}: ${escapeHTML(attribute.value)}</li>`
-              ).join("")}
-            </ul>
-          `)}
-
-          
-          ${section("Armour", `
-            <div class="detail-grid">
-              ${(build.armor || []).map(item => `
-                <article class="detail-card equipment-card">
-                  <div class="equipment-image">
-                    ${item.image ? `
-                      <img
-                        src="${escapeHTML(item.image)}"
-                        alt="${escapeHTML(item.name)}"
-                        loading="lazy"
-                        onerror="this.style.display='none';"
-                      >
-                    ` : `<span class="image-placeholder">ARMOUR</span>`}
-                  </div>
-          
-                  <div class="equipment-info">
-                    <span class="equipment-slot">${escapeHTML(item.slot)}</span>
-                    <h3>${escapeHTML(item.name)}</h3>
-                    <p>${escapeHTML(item.set)}</p>
-                    <div class="equipment-description">
-                      ${escapeHTML(item.bonus)}
-                    </div>
-                  </div>
-                </article>
-              `).join("") || "<p>No armour added yet.</p>"}
-            </div>
-          `)}
-
-
-          
-          ${section("Mods", `
-            <div class="detail-grid">
-              ${(build.mods || []).map(item => `
-                <article class="detail-card equipment-card">
-                  <div class="equipment-image">
-                    ${item.image ? `
-                      <img
-                        src="${escapeHTML(item.image)}"
-                        alt="${escapeHTML(item.name)}"
-                        loading="lazy"
-                        onerror="this.style.display='none';"
-                      >
-                    ` : `<span class="image-placeholder">MOD</span>`}
-                  </div>
-          
-                  <div class="equipment-info">
-                    <span class="equipment-slot">${escapeHTML(item.slot)}</span>
-                    <h3>${escapeHTML(item.name)}</h3>
-                    <p>${escapeHTML(item.rarity)}</p>
-          
-                    <div class="equipment-description">
-                      ${escapeHTML(item.description)}
-                    </div>
-          
-                    <ul>${list(item.attributes)}</ul>
-                  </div>
-                </article>
-              `).join("") || "<p>No mods added yet.</p>"}
-            </div>
-          `)}
-
-
-          
-          ${section("Key Items & Deviations", `
-            <div class="detail-grid">
-              ${(build.keyItems || []).map(item => `
-                <article class="detail-card equipment-card">
-                  <div class="equipment-image">
-                    ${item.image ? `
-                      <img
-                        src="${escapeHTML(item.image)}"
-                        alt="${escapeHTML(item.name)}"
-                        loading="lazy"
-                        onerror="this.style.display='none';"
-                      >
-                    ` : `<span class="image-placeholder">ITEM</span>`}
-                  </div>
-          
-                  <div class="equipment-info">
-                    <span class="equipment-slot">${escapeHTML(item.type)}</span>
-                    <h3>${escapeHTML(item.name)}</h3>
-          
-                    <div class="equipment-description">
-                      ${escapeHTML(item.description)}
-                    </div>
-                  </div>
-                </article>
-              `).join("") || "<p>No key items added yet.</p>"}
-            </div>
-          `)}
-
-
-          ${section("Build Guide", `
-            <h3>Recommended Stats</h3>
-            <ul>${list(build.guide?.recommendedStats)}</ul>
-
-            <h3>Strengths</h3>
-            <ul>${list(build.guide?.strengths)}</ul>
-
-            <h3>Weaknesses</h3>
-            <ul>${list(build.guide?.weaknesses)}</ul>
-
-            <h3>Gameplay</h3>
-            <p>${escapeHTML(build.guide?.gameplay || "No gameplay guide added yet.")}</p>
-          `)}
-
-          ${section("Alternative Equipment", `
-            <div class="detail-grid">
-              ${(build.alternatives || []).map(item => `
-                <article class="detail-card">
-                  <h3>${escapeHTML(item.name)}</h3>
-                  <p>${escapeHTML(item.reason)}</p>
-                </article>
-              `).join("") || "<p>No alternatives added yet.</p>"}
-            </div>
-          `)}
-        `;
-
-        document.title = `${build.name} | SkeleGG`;
-
-      } catch (error) {
-        console.error(error);
-        container.innerHTML = "<h2>Unable to load build</h2><p>Please refresh and try again.</p>";
-      }
-    });
-  </script>
-
 </body>
 </html>
