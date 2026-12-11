@@ -1,28 +1,36 @@
 
-/* SKELEGG — SHARED CUSTOM CURSOR */
+/* =================================
+   SKELEGG — SHARED CUSTOM CURSOR
+================================= */
 
+/* Hide the native cursor only when custom cursor is active */
 .has-custom-cursor,
 .has-custom-cursor * {
     cursor: none !important;
 }
 
+/* Shared cursor positioning */
 .custom-cursor,
 .custom-cursor-ring {
     position: fixed;
     top: 0;
     left: 0;
     pointer-events: none;
-    z-index: 10000;
+    z-index: 999999;
     border-radius: 50%;
     opacity: 0;
+    visibility: hidden;
     transform: translate3d(-100px, -100px, 0);
 }
 
+/* Make cursor visible */
 .custom-cursor.visible,
 .custom-cursor-ring.visible {
     opacity: 1;
+    visibility: visible;
 }
 
+/* Centre dot */
 .custom-cursor {
     width: 7px;
     height: 7px;
@@ -30,15 +38,22 @@
     margin: -3.5px 0 0 -3.5px;
 }
 
+/* Outer ring */
 .custom-cursor-ring {
     width: 35px;
     height: 35px;
     border: 1px solid #f4f4f5;
     margin: -17.5px 0 0 -17.5px;
-    transition: width .25s, height .25s, margin .25s,
-                background .25s, border-color .25s;
+
+    transition:
+        width .25s ease,
+        height .25s ease,
+        margin .25s ease,
+        background .25s ease,
+        border-color .25s ease;
 }
 
+/* Hover effect */
 .custom-cursor-ring.cursor-hover {
     width: 55px;
     height: 55px;
@@ -47,9 +62,10 @@
     border-color: #f4822a;
 }
 
+/* Disable on touch devices */
 @media (hover: none), (pointer: coarse) {
     .custom-cursor,
     .custom-cursor-ring {
-        display: none;
+        display: none !important;
     }
 }
