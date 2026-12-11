@@ -47,18 +47,27 @@
 .weapon-layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .weapon-primary, .weapon-secondary-wrap, .weapon-melee { min-width: 0; }
 .weapon-primary .inspection-card, .secondary-card .inspection-card, .weapon-melee .inspection-card { height: 100%; }
-.weapon-secondary-wrap { display: flex; flex-direction: column; }
-.secondary-card { flex: 1; }
-.secondary-card .inspection-card { min-height: 100%; }
+.weapon-secondary-wrap { position: relative; display: flex; flex-direction: column; }
+.secondary-card { flex: 1; display: flex; flex-direction: column; }
+.secondary-card .inspection-card { flex: 1; }
+.switch-note { color: #858b96; font-size: 12px; }
 
-.weapon-switch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin-bottom: 12px; }
-.weapon-switch-name { margin: 3px 0 0; font-size: 14px; font-weight: 700; }
-.weapon-switch-buttons { display: flex; gap: 6px; flex-shrink: 0; }
-.weapon-switch-buttons button { width: 30px; height: 30px; border: 1px solid #454c59; border-radius: 5px; background: #181b21; color: #f4822a; font-size: 20px; line-height: 1; cursor: pointer; }
-.weapon-switch-buttons button:hover:not(:disabled),
-.weapon-switch-buttons button:focus-visible { border-color: #f4822a; background: rgba(244,130,42,.1); outline: none; }
-.weapon-switch-buttons button:disabled { opacity: .35; cursor: not-allowed; }
-.switch-note { margin-top: 10px; color: #858b96; font-size: 10px; }
+/* Single swap button (sits on the secondary weapon image) */
+.swap-btn { position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid #f4822a; border-radius: 6px; background: rgba(24,27,33,.92); color: #f4a66c; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; transition: background .2s ease, color .2s ease; }
+.swap-btn:hover, .swap-btn:focus-visible { background: #f4822a; color: #15171d; outline: none; }
+.swap-icon { transition: transform .45s ease; }
+
+/* Mod / hide picture slots */
+.detail-row { margin-top: 10px; }
+.detail-label { display: block; margin-bottom: 5px; color: #f4a66c; font-size: 12px; font-weight: 700; }
+.chip-list { display: flex; flex-direction: column; gap: 6px; }
+.mod-chip { display: flex; align-items: center; gap: 9px; padding: 5px 9px 5px 5px; border: 1px solid #363c48; border-radius: 6px; background: #1b1e25; }
+.chip-thumb { flex: none; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #363c48; border-radius: 5px; background: linear-gradient(145deg, #171a21, #20242d); color: #727987; font-size: 16px; font-weight: 800; }
+.chip-thumb img { width: 100%; height: 100%; padding: 3px; object-fit: contain; }
+.mod-chip:not(:has(.chip-thumb)) { padding: 6px 9px; }
+.chip-text { display: flex; flex-direction: column; min-width: 0; }
+.chip-name { color: #f4f4f5; font-size: 12px; font-weight: 700; line-height: 1.3; }
+.chip-note { color: #858b96; font-size: 10px; }
 
 /* Notes */
 .build-notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
