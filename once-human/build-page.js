@@ -5,23 +5,35 @@
 
   let buildData = null;
   let activeVariant = 'lowHp';
-  let secondaryItems = [];
-  let secondaryIndex = 0;
-  let swapTurns = 0;
 
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
 
-  /* Text-only fields shown on every card, in this order (label -> key in builds.json) */
+  const SWAP_ICON = `<svg class="swap-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M16 16h5v5"/></svg>`;
+
+  /* ---------- Swap system ----------
+     Any element with [data-swap] that contains a direct child ".swap-options"
+     can be swapped: all options are rendered, only one is visible, and its
+     ".swap-btn" cycles through them. Works for cards and for mod rows. */
+  const swapButton = (total, label) =>
+    `<button type="button" class="swap-btn" aria-label="${escapeHTML(label)}" title="${escapeHTML(label)}">${SWAP_ICON}<span>Swap</span><span class="swap-count">1/${total}</span></button>`;
+
+  function swapCard(options, slot) {
+    if (options.length < 2) return options[0] ? itemCard(options[0], slot) : '';
+    return `<div class="swap-card" data-swap>
+      <div class="swap-options">${options.map((item, i) => itemCard(item, slot, i > 0)).join('')}</div>
+      ${swapButton(options.length, `Swap ${slot.toLowerCase()}`)}
+    </div>`;
+  }
+
+  /* ---------- Cards ---------- */
   const TEXT_FIELDS = [
     ['Suffix', 'suffix'],
     ['Calibration', 'calibration'],
     ['Why it is used', 'reason']
   ];
 
-  /* Fields that can hold a picture: mod / hide.
-     Each can be a plain string, one {name, image, note} object, or an array of them. */
   const VISUAL_FIELDS = [
     ['Mod', 'mod'],
     ['Hide', 'hide']
@@ -31,6 +43,7 @@
     ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name || label)}" loading="lazy">`
     : `<span class="image-placeholder">ADD IMAGE</span>`;
 
+  /* mod / hide can be a string, one {name, image, note} object, or an array of them */
   function normalizeVisual(value) {
     if (!value) return [];
     return (Array.isArray(value) ? value : [value]).map(entry =>
@@ -40,36 +53,56 @@
     );
   }
 
-  function chipMarkup(entry) {
+  function chipMarkup(entry, hidden = false) {
     const thumb = entry.hasSlot
       ? `<span class="chip-thumb">${entry.image
           ? `<img src="${escapeHTML(entry.image)}" alt="${escapeHTML(entry.name)}" loading="lazy">`
           : '+'}</span>`
       : '';
-    return `<span class="mod-chip">${thumb}
-      <span class="chip-text">
-        <span class="chip-name">${escapeHTML(entry.name)}</span>
-        ${entry.note ? `<span class="chip-note">${escapeHTML(entry.note)}</span>` : ''}
-      </span></span>`;
+    const notes = (entry.notes || []).map(note => `<span class="chip-note">${escapeHTML(note)}</span>`).join('');
+    return `<span class="mod-chip"${hidden ? ' hidden' : ''}>${thumb}
+      <span class="chip-text"><span class="chip-name">${escapeHTML(entry.name)}</span>${notes}</span>
+    </span>`;
   }
 
-  /* Cards are static: all information is always visible (no hover, no click). */
-  function itemCard(item, slot = '') {
+  function visualRow(label, entries) {
+    if (entries.length > 1) {
+      return `<div class="detail-row" data-swap>
+        <div class="detail-head"><span class="detail-label">${label}</span>${swapButton(entries.length, `Swap ${label.toLowerCase()}`)}</div>
+        <div class="chip-list swap-options">${entries.map((entry, i) => chipMarkup(entry, i > 0)).join('')}</div>
+      </div>`;
+    }
+    return `<div class="detail-row">
+      <div class="detail-head"><span class="detail-label">${label}</span></div>
+      <div class="chip-list">${entries.map(entry => chipMarkup(entry)).join('')}</div>
+    </div>`;
+  }
+
+  /* Static cards: all information is always visible (no hover, no click). */
+  function itemCard(item, slot = '', hidden = false) {
     const details = [];
     if (item.description) details.push(`<p class="item-description">${escapeHTML(item.description)}</p>`);
 
+    const hasMod = normalizeVisual(item.mod).length > 0;
+
     VISUAL_FIELDS.forEach(([label, key]) => {
-      const entries = normalizeVisual(item[key]);
+      let entries = normalizeVisual(item[key]);
       if (!entries.length) return;
-      details.push(`<div class="detail-row"><span class="detail-label">${label}</span><div class="chip-list">${entries.map(chipMarkup).join('')}</div></div>`);
+      /* The suffix sits under the mod name, like on the weapons */
+      entries = entries.map(entry => ({
+        ...entry,
+        notes: [entry.note, key === 'mod' && item.suffix ? `${item.suffix} suffix` : null].filter(Boolean)
+      }));
+      details.push(visualRow(label, entries));
     });
 
     TEXT_FIELDS.forEach(([label, key]) => {
+      if (key === 'suffix' && hasMod) return; /* already shown under the mod */
       if (item[key]) details.push(`<p><b>${label}:</b> ${escapeHTML(item[key])}</p>`);
     });
 
     return `
-      <article class="inspection-card">
+      <article class="inspection-card"${hidden ? ' hidden' : ''}>
         <div class="inspection-image">${imageMarkup(item, slot)}</div>
         <div class="inspection-caption">
           <span class="inspection-slot">${escapeHTML(slot || item.slot || 'EQUIPMENT')}</span>
@@ -91,23 +124,7 @@
     </section>`;
   }
 
-  function secondaryMarkup() {
-    if (!secondaryItems.length) return '<p class="switch-note">No secondary weapon added.</p>';
-    const label = secondaryItems.length > 1
-      ? `SECONDARY WEAPON ${secondaryIndex + 1}/${secondaryItems.length}`
-      : 'SECONDARY WEAPON';
-    return itemCard(secondaryItems[secondaryIndex], label);
-  }
-
-  function updateSecondary() {
-    const card = document.getElementById('secondary-card');
-    if (card) card.innerHTML = secondaryMarkup();
-    const icon = document.querySelector('#secondary-swap .swap-icon');
-    if (icon) icon.style.transform = `rotate(${swapTurns * 180}deg)`;
-  }
-
-  const SWAP_ICON = `<svg class="swap-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M16 16h5v5"/></svg>`;
-
+  /* ---------- Variant + page ---------- */
   function renderVariant() {
     const container = document.getElementById('variant-content');
     const variant = buildData.variants?.[activeVariant];
@@ -124,15 +141,11 @@
     }
 
     const weapons = variant.weapons || {};
-    secondaryItems = weapons.secondary || [];
-    secondaryIndex = 0;
-    swapTurns = 0;
 
-    /* Build notes come first */
     const notes = variant.notes || [];
     const notesSection = notes.length ? `
       <section class="detail-section build-block">
-        <div class="build-section-heading"><div><h2>Build Notes</h2></div></div>
+        <div class="build-section-heading"><div><span class="eyebrow">HOW TO PLAY</span><h2>Build Notes</h2></div></div>
         <div class="build-notes-grid">
           ${notes.map(note => `<article class="build-note"><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.text)}</p></article>`).join('')}
         </div>
@@ -146,12 +159,7 @@
         </div>
         <div class="weapon-layout">
           <div class="weapon-primary">${weapons.primary ? itemCard(weapons.primary, 'PRIMARY WEAPON') : ''}</div>
-          <div class="weapon-secondary-wrap">
-            <div id="secondary-card" class="secondary-card" aria-live="polite"></div>
-            ${secondaryItems.length > 1
-              ? `<button type="button" id="secondary-swap" class="swap-btn" aria-label="Swap secondary weapon" title="Swap secondary weapon">${SWAP_ICON}<span>Swap</span></button>`
-              : ''}
-          </div>
+          <div class="weapon-secondary-wrap">${swapCard(weapons.secondary || [], 'SECONDARY WEAPON')}</div>
           <div class="weapon-melee">${weapons.melee ? itemCard(weapons.melee, 'MELEE') : ''}</div>
         </div>
       </section>`;
@@ -162,12 +170,17 @@
       (variant.armor || []).map(item => itemCard(item, item.slot)),
       'grid-3'
     );
+
+    /* A food/drink entry with "options" becomes a swappable card */
     const foodSection = section(
       'Chef Food & Drink Buffs',
       'Choose two food buffs and two drink buffs.',
-      (variant.foodBuffs || []).map(item => itemCard(item, item.type)),
+      (variant.foodBuffs || []).map(item =>
+        item.options ? swapCard(item.options, item.type) : itemCard(item, item.type)
+      ),
       'grid-4'
     );
+
     const deviationSection = section(
       'Deviation',
       'Recommended companion and setup.',
@@ -176,7 +189,6 @@
     );
 
     container.innerHTML = notesSection + weaponSection + armorSection + foodSection + deviationSection;
-    updateSecondary();
   }
 
   function renderPage() {
@@ -213,7 +225,7 @@
     renderVariant();
   }
 
-  /* One set of delegated listeners — nothing needs re-wiring after a re-render. */
+  /* ---------- Events (delegated, nothing to re-wire after renders) ---------- */
   content.addEventListener('click', event => {
     const tab = event.target.closest('.variant-tab');
     if (tab) {
@@ -227,23 +239,30 @@
       return;
     }
 
-    if (event.target.closest('#secondary-swap') && secondaryItems.length > 1) {
-      secondaryIndex = (secondaryIndex + 1) % secondaryItems.length;
-      swapTurns += 1;
-      updateSecondary();
-    }
+    const button = event.target.closest('.swap-btn');
+    if (!button) return;
+    const group = button.closest('[data-swap]');
+    const box = group?.querySelector(':scope > .swap-options');
+    if (!box || box.children.length < 2) return;
+
+    const options = [...box.children];
+    const current = options.findIndex(option => !option.hidden);
+    const next = (current + 1) % options.length;
+    options.forEach((option, i) => { option.hidden = i !== next; });
+
+    const turns = (Number(button.dataset.turns) || 0) + 1;
+    button.dataset.turns = turns;
+    button.querySelector('.swap-icon').style.transform = `rotate(${turns * 180}deg)`;
+    button.querySelector('.swap-count').textContent = `${next + 1}/${options.length}`;
   });
 
   /* Broken images fall back to a placeholder (error events don't bubble, so use capture). */
   content.addEventListener('error', event => {
     const img = event.target;
     if (img.tagName !== 'IMG') return;
-    const inChip = img.closest('.chip-thumb');
+    const thumb = img.closest('.chip-thumb');
+    if (thumb) { thumb.textContent = '+'; return; }
     const placeholder = document.createElement('span');
-    if (inChip) {
-      inChip.textContent = '+';
-      return;
-    }
     placeholder.className = 'image-placeholder';
     placeholder.textContent = 'ADD IMAGE';
     img.replaceWith(placeholder);
