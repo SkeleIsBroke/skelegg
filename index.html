@@ -14,15 +14,16 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="cursor.css">
-  
+
   <script src="script.js" defer></script>
   <script src="cursor.js" defer></script>
 </head>
 
 <body>
-  
+
   <!-- Intro: fake dark "404 page not found" browser error that glitches away -->
   <div class="loader" id="loader" aria-hidden="true">
     <div class="error-page">
@@ -35,15 +36,15 @@
     </div>
   </div>
 
-  <!-- Navigation -->
-  <header class="header">
-    <a href="#home" class="logo">SkeleGG</a>
+  <!-- Navigation (shared look: see site.css) -->
+  <header class="navbar">
+    <a href="#home" class="logo">Skele<span>GG</span></a>
 
-    <nav class="navigation" aria-label="Main">
-      <a href="#home">HOME</a>
-      <a href="#about">ABOUT</a>
-      <a href="#projects">PROJECTS</a>
-      <a href="#contact">CONTACT</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
     </nav>
 
     <div class="header-status">
