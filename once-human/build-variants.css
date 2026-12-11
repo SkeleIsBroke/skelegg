@@ -1,150 +1,96 @@
 /* SkeleGG build variants — isolated from homepage styles */
 .build-page { width: min(1180px, 92%); margin: 42px auto 90px; }
-.build-page > .back-link { display:inline-block; margin-bottom:24px; color:#f4822a; font-weight:700; }
-.build-page > .back-link:hover { color:#e8c02c; }
-.build-page .build-hero-new { padding: clamp(25px, 5vw, 52px); border-radius: 12px; background: radial-gradient(circle at 85% 25%, rgba(244,130,42,.14), transparent 35%), linear-gradient(135deg,#20232b,#15171d); }
-.build-page .build-hero-new h1 { font-size: clamp(34px,5vw,58px); letter-spacing: -2px; }
-.build-meta { display:flex; flex-wrap:wrap; gap:9px; margin-top:22px; }
-.build-meta span { padding:6px 10px; border:1px solid rgba(244,130,42,.25); border-radius:4px; color:#f4a66c; background:rgba(244,130,42,.07); font-size:11px; font-weight:700; }
-.variant-area { margin:30px 0 22px; }
-.variant-heading,.build-section-heading { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:18px; }
-.variant-heading h2,.build-section-heading h2 { margin-top:5px; font-size:clamp(23px,3vw,30px); letter-spacing:-.7px; }
-.variant-heading p,.build-section-heading>p { max-width:420px; color:#9296a0; font-size:12px; }
-.variant-tabs { display:flex; gap:10px; padding:7px; background:#181b21; border:1px solid rgba(255,255,255,.08); border-radius:8px; }
-.variant-tab { flex:1; padding:13px 16px; border:1px solid transparent; border-radius:5px; background:transparent; color:#aeb3bd; text-align:left; font-weight:800; cursor:pointer; transition:.2s ease; }
-.variant-tab small { display:block; margin-top:3px; color:#777e89; font-size:10px; font-weight:500; }
-.variant-tab:hover,.variant-tab.is-active { color:#fff; border-color:rgba(244,130,42,.45); background:rgba(244,130,42,.1); }
-.variant-tab.is-active small { color:#f4a66c; }
-.build-page .build-block { padding:clamp(20px,3vw,30px); margin-bottom:20px; background:#1b1e25; border:1px solid #30343e; border-radius:11px; }
-.inspection-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
-.inspection-card { position:relative; display:flex; flex-direction:column; min-width:0; padding:0; overflow:hidden; border:1px solid #363c48; border-radius:8px; background:#242832; color:#f4f4f5; text-align:left; cursor:pointer; transition:border-color .2s ease,transform .2s ease; }
-.inspection-card:hover,.inspection-card:focus-visible,.inspection-card.is-open { border-color:#f4822a; transform:translateY(-3px); outline:none; }
-.inspection-image { height:165px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:linear-gradient(145deg,#171a21,#20242d); border-bottom:1px solid #363c48; }
-.inspection-image img { width:100%; height:100%; padding:15px; object-fit:contain; transition:transform .3s ease; }
-.inspection-card:hover .inspection-image img { transform:scale(1.06); }
-.image-placeholder { color:#727987; font-size:10px; font-weight:800; letter-spacing:2px; }
-.inspection-caption { display:flex; flex-direction:column; gap:4px; padding:14px; }
-.inspection-slot { color:#f4822a; font-size:9px; font-weight:800; letter-spacing:1.4px; }
-.inspection-caption strong { font-size:15px; line-height:1.35; }
-.inspection-hint { color:#858b96; font-size:10px; }
-.inspection-panel { display:none; padding:0 14px 14px; color:#b7bbc4; font-size:12px; line-height:1.65; }
-.inspection-panel p { margin-top:7px; }
-.inspection-panel b { color:#f4a66c; }
-.inspection-card:hover .inspection-panel,.inspection-card:focus-visible .inspection-panel,.inspection-card.is-open .inspection-panel { display:block; }
+.build-page > .back-link { display: inline-block; margin-bottom: 24px; color: #f4822a; font-weight: 700; }
+.build-page > .back-link:hover { color: #e8c02c; }
 
-/* WEAPON LAYOUT — THREE EQUAL CARDS */
+.build-page .build-hero-new {
+  padding: clamp(25px, 5vw, 52px);
+  border-radius: 12px;
+  background: radial-gradient(circle at 85% 25%, rgba(244,130,42,.14), transparent 35%), linear-gradient(135deg, #20232b, #15171d);
+}
+.build-page .build-hero-new h1 { font-size: clamp(34px, 5vw, 58px); letter-spacing: -2px; }
 
-.weapon-layout {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 16px;
-    align-items: start;
+.build-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+.build-meta span { padding: 6px 10px; border: 1px solid rgba(244,130,42,.25); border-radius: 4px; color: #f4a66c; background: rgba(244,130,42,.07); font-size: 11px; font-weight: 700; }
+
+/* Variant tabs */
+.variant-area { margin: 30px 0 22px; }
+.variant-heading, .build-section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.variant-heading h2, .build-section-heading h2 { margin-top: 5px; font-size: clamp(23px, 3vw, 30px); letter-spacing: -.7px; }
+.variant-heading p, .build-section-heading > p { max-width: 420px; color: #9296a0; font-size: 12px; }
+.variant-tabs { display: flex; gap: 10px; padding: 7px; background: #181b21; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; }
+.variant-tab { flex: 1; padding: 13px 16px; border: 1px solid transparent; border-radius: 5px; background: transparent; color: #aeb3bd; text-align: left; font-weight: 800; cursor: pointer; transition: .2s ease; }
+.variant-tab small { display: block; margin-top: 3px; color: #777e89; font-size: 10px; font-weight: 500; }
+.variant-tab:hover, .variant-tab:focus-visible, .variant-tab.is-active { color: #fff; border-color: rgba(244,130,42,.45); background: rgba(244,130,42,.1); outline: none; }
+.variant-tab.is-active small { color: #f4a66c; }
+
+.build-page .build-block { padding: clamp(20px, 3vw, 30px); margin-bottom: 20px; background: #1b1e25; border: 1px solid #30343e; border-radius: 11px; }
+
+/* Item cards — static, all details always visible */
+.inspection-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.inspection-grid.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* armour: 3 + 3 */
+.inspection-grid.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+.inspection-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #363c48; border-radius: 8px; background: #242832; color: #f4f4f5; text-align: left; }
+.inspection-image { height: 165px; display: flex; align-items: center; justify-content: center; overflow: hidden; background: linear-gradient(145deg, #171a21, #20242d); border-bottom: 1px solid #363c48; }
+.inspection-image img { width: 100%; height: 100%; padding: 15px; object-fit: contain; }
+.image-placeholder { color: #727987; font-size: 10px; font-weight: 800; letter-spacing: 2px; }
+.inspection-caption { display: flex; flex-direction: column; gap: 4px; padding: 14px 14px 0; }
+.inspection-slot { color: #f4822a; font-size: 9px; font-weight: 800; letter-spacing: 1.4px; }
+.inspection-caption h3 { margin: 0; font-size: 15px; line-height: 1.35; }
+.inspection-panel { flex: 1; padding: 8px 14px 14px; color: #b7bbc4; font-size: 12px; line-height: 1.65; }
+.inspection-panel p { margin: 7px 0 0; overflow-wrap: anywhere; }
+.inspection-panel b { color: #f4a66c; }
+.inspection-panel .item-description { color: #d4d7de; }
+
+/* Weapon layout — three equal columns */
+.weapon-layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.weapon-primary, .weapon-secondary-wrap, .weapon-melee { min-width: 0; }
+.weapon-primary .inspection-card, .secondary-card .inspection-card, .weapon-melee .inspection-card { height: 100%; }
+.weapon-secondary-wrap { display: flex; flex-direction: column; }
+.secondary-card { flex: 1; }
+.secondary-card .inspection-card { min-height: 100%; }
+
+.weapon-switch-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin-bottom: 12px; }
+.weapon-switch-name { margin: 3px 0 0; font-size: 14px; font-weight: 700; }
+.weapon-switch-buttons { display: flex; gap: 6px; flex-shrink: 0; }
+.weapon-switch-buttons button { width: 30px; height: 30px; border: 1px solid #454c59; border-radius: 5px; background: #181b21; color: #f4822a; font-size: 20px; line-height: 1; cursor: pointer; }
+.weapon-switch-buttons button:hover:not(:disabled),
+.weapon-switch-buttons button:focus-visible { border-color: #f4822a; background: rgba(244,130,42,.1); outline: none; }
+.weapon-switch-buttons button:disabled { opacity: .35; cursor: not-allowed; }
+.switch-note { margin-top: 10px; color: #858b96; font-size: 10px; }
+
+/* Notes */
+.build-notes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.build-note { padding: 16px; border: 1px solid #363c48; border-radius: 7px; background: #242832; }
+.build-note h3 { margin: 0 0 7px; color: #f4a66c; font-size: 14px; }
+.build-note p { color: #b7bbc4; font-size: 12px; line-height: 1.7; }
+
+.coming-soon { padding: 38px; border-style: dashed !important; }
+.coming-soon h2 { margin: 10px 0; color: #f4f4f5; }
+.coming-soon p { color: #9296a0; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .inspection-grid.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
-.weapon-primary,
-.weapon-secondary-wrap,
-.weapon-melee {
-    grid-column: auto;
-    width: 100%;
-    max-width: none;
-    min-width: 0;
+@media (max-width: 700px) {
+  .variant-heading, .build-section-heading { align-items: flex-start; flex-direction: column; }
+  .variant-tabs { flex-direction: column; }
+  .weapon-layout { grid-template-columns: 1fr; }
+  .inspection-grid,
+  .inspection-grid.grid-3,
+  .inspection-grid.grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .inspection-image { height: 135px; }
+  .inspection-caption { padding: 11px 11px 0; }
+  .inspection-caption h3 { font-size: 13px; }
+  .inspection-panel { padding: 8px 11px 11px; }
 }
 
-/* Remove the oversized secondary weapon container */
-.weapon-secondary-wrap {
-    padding: 0;
-    border: none;
-    border-radius: 0;
-    background: transparent;
+@media (max-width: 420px) {
+  .inspection-grid,
+  .inspection-grid.grid-3,
+  .inspection-grid.grid-4 { grid-template-columns: 1fr; }
+  .inspection-image { height: 170px; }
 }
-
-/* Make all weapon cards equally wide */
-.weapon-primary .inspection-card,
-.secondary-card .inspection-card,
-.weapon-melee .inspection-card {
-    width: 100%;
-}
-
-/* Keep image dimensions consistent */
-.weapon-primary .inspection-image,
-.secondary-card .inspection-image,
-.weapon-melee .inspection-image {
-    height: 165px;
-}
-
-/* Secondary weapon heading and switch arrows */
-.weapon-switch-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    min-height: 48px;
-    margin-bottom: 12px;
-}
-
-.weapon-switch-head h3 {
-    margin: 3px 0 0;
-    font-size: 14px;
-}
-
-.weapon-switch-buttons {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-}
-
-.weapon-switch-buttons button {
-    width: 30px;
-    height: 30px;
-    border: 1px solid #454c59;
-    border-radius: 5px;
-    background: #181b21;
-    color: #f4822a;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-.weapon-switch-buttons button:hover:not(:disabled) {
-    border-color: #f4822a;
-    background: rgba(244,130,42,.1);
-}
-
-.weapon-switch-buttons button:disabled {
-    opacity: .35;
-    cursor: not-allowed;
-}
-
-.switch-note {
-    margin-top: 10px;
-    color: #858b96;
-    font-size: 10px;
-}
-
-.build-notes-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
-.build-note { padding:16px; border:1px solid #363c48; border-radius:7px; background:#242832; }
-.build-note h3 { margin:0 0 7px; color:#f4a66c; font-size:14px; }
-.build-note p { color:#b7bbc4; font-size:12px; line-height:1.7; }
-.coming-soon { padding:38px; border-style:dashed !important; }
-.coming-soon h2 { margin:10px 0; color:#f4f4f5; }
-.coming-soon p { color:#9296a0; }
-@media (hover:none) { .inspection-card:hover { transform:none; } .inspection-panel { display:none; } .inspection-card.is-open .inspection-panel { display:block; } }
-@media (max-width:700px) {
-  .weapon-layout {
-        grid-template-columns: 1fr;
-    }
-    .weapon-primary,
-    .weapon-secondary-wrap,
-    .weapon-melee {
-        grid-column: 1;
-        max-width: none;
-  .variant-heading,.build-section-heading { align-items:flex-start; flex-direction:column; }
-  .variant-tabs { flex-direction:column; }
-  .variant-tab { text-align:left; }
-  .weapon-layout { grid-template-columns:1fr; }
-  .weapon-primary,.weapon-secondary-wrap,.weapon-melee { grid-column:1; max-width:none; }
-  .inspection-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  .inspection-image { height:135px; }
-  .inspection-caption { padding:11px; }
-  .inspection-caption strong { font-size:13px; }
-}
-@media (max-width:420px) { .inspection-grid { grid-template-columns:1fr; } .inspection-image { height:170px; } }
