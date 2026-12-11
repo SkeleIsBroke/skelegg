@@ -1,0 +1,160 @@
+/* =========================================
+   SkeleGG — SHARED SITE STYLES
+   One navbar + logo + footer for every page.
+   Link this BEFORE the page's own stylesheet.
+   Root pages:        <link rel="stylesheet" href="site.css">
+   once-human pages:  <link rel="stylesheet" href="../site.css">
+   ========================================= */
+
+:root {
+    --site-nav-bg: rgba(17, 19, 24, 0.9);
+    --site-orange: #f4822a;
+    --site-yellow: #e8c02c;
+    --site-text: #f4f4f5;
+    --site-muted: #9296a0;
+    --site-border: rgba(255, 255, 255, 0.08);
+    --site-transition: 0.25s ease;
+
+    /* Change this one line to change the header/footer font on every page */
+    --site-font: Inter, Arial, sans-serif;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* =========================================
+   NAVBAR
+   ========================================= */
+
+.navbar {
+    height: 76px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    font-family: var(--site-font);
+    background: var(--site-nav-bg);
+    border-bottom: 1px solid var(--site-border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+/* THE logo — used in the navbar and the footer */
+.logo {
+    color: var(--site-text);
+    font-family: var(--site-font);
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.6;
+}
+
+.logo span {
+    color: var(--site-orange);
+}
+
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: var(--site-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: color var(--site-transition);
+}
+
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links a.active {
+    color: var(--site-orange);
+}
+
+/* Right-hand tag (ONCE HUMAN, etc.) */
+.game-label {
+    padding: 7px 12px;
+    border: 1px solid rgba(244, 130, 42, 0.3);
+    border-radius: 4px;
+    color: var(--site-orange);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+/* =========================================
+   FOOTER
+   ========================================= */
+
+.site-footer {
+    padding: 35px 8%;
+    border-top: 1px solid var(--site-border);
+    text-align: center;
+    font-family: var(--site-font);
+}
+
+.site-footer .logo {
+    display: inline-block;
+}
+
+.site-footer p {
+    margin-top: 8px;
+    color: var(--site-muted);
+    font-size: 12px;
+}
+
+.site-footer .copyright {
+    margin-top: 18px;
+    font-size: 10px;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 850px) {
+    .navbar {
+        padding: 0 5%;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        height: auto;
+        min-height: 65px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .game-label {
+        font-size: 9px;
+    }
+}
