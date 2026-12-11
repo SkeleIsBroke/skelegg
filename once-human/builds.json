@@ -13,7 +13,7 @@
           "weapons": {
             "primary": {
               "name": "SN700 FINALE",
-              "image": "",
+              "image": "assets/weapons/sn700-finale.webp",
               "description": "Main damage weapon for this build.",
               "calibration": "Rapid Sniper",
               "substat": "Prioritise Weapon Damage over Critical Rate or Critical Damage.",
@@ -22,7 +22,7 @@
             "secondary": [
               {
                 "name": "AWS.338 BULLSEYE (BINGO)",
-                "image": "",
+                "image": "assets/weapons/aws-338-bingo.webp",
                 "description": "Used mainly to mark enemies with Bullseye.",
                 "calibration": "Rapid Sniper",
                 "substat": "Weakspot",
@@ -30,7 +30,7 @@
               },
               {
                 "name": "RECURVE CROSSBOW",
-                "image": "",
+                "image": "assets/weapons/recurve-crossbow.webp",
                 "description": "Alternative secondary weapon for applying Bullseye.",
                 "calibration": "Any viable calibration",
                 "reason": "Hitting an enemy's weakspot triggers Bullseye and grants all weapons +15% Critical Rate against that enemy for 10 seconds."
@@ -38,7 +38,7 @@
             ],
             "melee": {
               "name": "KUKRI",
-              "image": "",
+              "image": "assets/weapons/kukri.webp",
               "description": "Recommended melee weapon.",
               "reason": "Included as the melee choice for this loadout."
             }
@@ -47,7 +47,7 @@
             {
               "slot": "Helmet / Key Gear",
               "name": "Caged Helmet",
-              "image": "",
+              "image": "assets/armor/caged-helmet.webp",
               "mod": "Weapon Symphony or Momentum Up",
               "suffix": "Lunar",
               "hide": "Lunar Rabbit Fur",
@@ -56,7 +56,7 @@
             {
               "slot": "Mask",
               "name": "Dark Resonance Mask",
-              "image": "",
+              "image": "assets/armor/dark-resonance-mask.webp",
               "mod": "Explosive Shrapnel",
               "suffix": "Shrapnel",
               "hide": "Starfall Cowhide",
@@ -65,7 +65,7 @@
             {
               "slot": "Top Armour",
               "name": "Dark Resonance Vest",
-              "image": "",
+              "image": "assets/armor/dark-resonance-top.webp",
               "mod": "Any suitable mod",
               "suffix": "Lunar",
               "hide": "Lunar Rabbit Fur",
@@ -74,7 +74,7 @@
             {
               "slot": "Bottom Armour",
               "name": "Dark Resonance Bottoms",
-              "image": "",
+              "image": "assets/armor/dark-resonance-bottom.webp",
               "mod": "Reload Rampage for Silo / Deadshot for bossing",
               "suffix": "Aero or Downstar",
               "hide": "Wasteland Wolf Skin",
@@ -83,7 +83,7 @@
             {
               "slot": "Gloves",
               "name": "Treacherous Tides Gloves",
-              "image": "",
+              "image": "assets/armor/treacherous-tides-gloves.webp",
               "mod": "Crit Boost or Crit Amp",
               "suffix": "Aero or Crescent",
               "hide": "Lunar Rabbit Fur",
@@ -92,7 +92,7 @@
             {
               "slot": "Shoes",
               "name": "Treacherous Tides Shoes",
-              "image": "",
+              "image": "assets/armor/treacherous-tides-shoes.webp",
               "mod": "Rush Hour",
               "suffix": "Phantasmal or Downstar",
               "hide": "Lunar Rabbit Fur",
@@ -103,32 +103,32 @@
             {
               "type": "FOOD 1",
               "name": "Mixed Fried Hot Dog",
-              "image": "",
+              "image": "assets/food/mixed-fried-hot-dog.webp.webp",
               "reason": "Increases damage against Bullseye-marked enemies."
             },
             {
               "type": "FOOD 2",
               "name": "Canned Meat",
-              "image": "",
+              "image": "assets/food/canned-meat.webp",
               "reason": "Provides a Shrapnel damage bonus."
             },
             {
               "type": "DRINK 1",
               "name": "Whimsy Drink",
-              "image": "",
+              "image": "assets/food/whimsical-drink.webp",
               "reason": "Provides a Weapon Damage bonus."
             },
             {
               "type": "DRINK 2 — CHOOSE ONE",
               "name": "Stardust Mushroom Soup / Stardust Energy Drink",
-              "image": "",
+              "image": "assets/food/stardust-mushroom-soup.webp",
               "reason": "Mushroom Soup provides Stamina and a small Shrapnel damage bonus. Energy Drink provides double jump. Choose based on the encounter and preference."
             }
           ],
           "deviations": [
             {
               "name": "Butterfly's Emissary",
-              "image": "",
+              "image": "assets/deviations/butterfly-emissary.webp",
               "description": "Recommended deviation. Target setup: 5/5 with the appropriate stats.",
               "reason": "Exact stat priorities and deviation image are still to be added."
             }
