@@ -46,20 +46,28 @@
 /* Weapon layout — three equal columns */
 .weapon-layout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
 .weapon-primary, .weapon-secondary-wrap, .weapon-melee { min-width: 0; }
-.weapon-primary .inspection-card, .secondary-card .inspection-card, .weapon-melee .inspection-card { height: 100%; }
-.weapon-secondary-wrap { position: relative; display: flex; flex-direction: column; }
-.secondary-card { flex: 1; display: flex; flex-direction: column; }
-.secondary-card .inspection-card { flex: 1; }
-.switch-note { color: #858b96; font-size: 12px; }
+.weapon-primary .inspection-card, .weapon-melee .inspection-card { height: 100%; }
+.weapon-secondary-wrap { display: flex; flex-direction: column; }
+.weapon-secondary-wrap > .swap-card { flex: 1; }
 
-/* Single swap button (sits on the secondary weapon image) */
-.swap-btn { position: absolute; top: 10px; right: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid #f4822a; border-radius: 6px; background: rgba(24,27,33,.92); color: #f4a66c; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; transition: background .2s ease, color .2s ease; }
+/* Swap system: every option is rendered, only the visible one shows */
+.swap-options > [hidden] { display: none !important; }
+.swap-card { position: relative; height: 100%; }
+.swap-card > .swap-options { height: 100%; }
+.swap-card > .swap-options > .inspection-card { height: 100%; }
+
+.swap-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 1px solid #f4822a; border-radius: 6px; background: rgba(24,27,33,.92); color: #f4a66c; font: inherit; font-size: 11px; font-weight: 800; cursor: pointer; transition: background .2s ease, color .2s ease; }
 .swap-btn:hover, .swap-btn:focus-visible { background: #f4822a; color: #15171d; outline: none; }
 .swap-icon { transition: transform .45s ease; }
+.swap-count { font-weight: 600; opacity: .75; }
+.swap-card > .swap-btn { position: absolute; top: 10px; right: 10px; z-index: 2; }
+.detail-row .swap-btn { padding: 3px 8px; font-size: 10px; background: transparent; }
+.detail-row .swap-btn:hover, .detail-row .swap-btn:focus-visible { background: #f4822a; }
 
 /* Mod / hide picture slots */
 .detail-row { margin-top: 10px; }
-.detail-label { display: block; margin-bottom: 5px; color: #f4a66c; font-size: 12px; font-weight: 700; }
+.detail-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.detail-label { display: block; margin: 0; color: #f4a66c; font-size: 12px; font-weight: 700; }
 .chip-list { display: flex; flex-direction: column; gap: 6px; }
 .mod-chip { display: flex; align-items: center; gap: 9px; padding: 5px 9px 5px 5px; border: 1px solid #363c48; border-radius: 6px; background: #1b1e25; }
 .chip-thumb { flex: none; width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid #363c48; border-radius: 5px; background: linear-gradient(145deg, #171a21, #20242d); color: #727987; font-size: 16px; font-weight: 800; }
