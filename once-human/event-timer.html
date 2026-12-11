@@ -6,11 +6,11 @@
 
     <title>Once Human Event-Timer | SkeleGG</title>
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../site.css">
     <link rel="stylesheet" href="event-timer.css">
     <link rel="stylesheet" href="../cursor.css">
-    
-    
+
     <script src="event-timer.js" defer></script>
     <script src="../cursor.js" defer></script>
 
@@ -18,22 +18,22 @@
 
 <body>
 
-    <header class="header">
-        <a href="https://skelegg.pages.dev/once-human/home" class="logo">SkeleGG</a>
+    <header class="navbar">
+        <a href="../index.html" class="logo">Skele<span>GG</span></a>
 
-        <nav>
-            <a href="https://skelegg.pages.dev/once-human/home">Home</a>
-            <a href="#timers">Timers</a>
+        <nav class="nav-links" aria-label="Main">
+            <a href="home.html">Builds</a>
+            <a href="#timers" class="active">Timers</a>
         </nav>
+
+        <span class="game-label">ONCE HUMAN</span>
     </header>
 
     <main class="container">
 
         <section class="hero">
             <p class="eyebrow">SKELEGG / GAMING TOOLS</p>
-                <p style="color:#f4822a; font-size:12px; letter-spacing:3px; margin-top:12px;">
-                    SOUTHEAST ASIA SERVER · UTC+8
-                </p>
+            <p class="server-region">SOUTHEAST ASIA SERVER · UTC+8</p>
             <h1>ONCE HUMAN <span>TIMERS</span></h1>
             <p>Track your server resets and important events.</p>
         </section>
@@ -59,31 +59,26 @@
             </article>
 
             <article class="timer-card" id="echo-card">
-        <h2>Echo War</h2>
-            <div class="countdown" id="echo-timer">
-                --:--:--
-            </div>
-            <p id="echo-status">Checking schedule...</p>
-        </article>
+                <h2>Echo War</h2>
+                <div class="countdown" id="echo-timer">--:--:--</div>
+                <p id="echo-status">Checking schedule...</p>
+            </article>
 
         </section>
 
         <section class="settings">
             <h2>Timer Settings</h2>
 
-            <button id="sound-toggle">
-                Enable Sound
-            </button>
-
-            <button id="test-sound">
-                Test Sound
-            </button>
+            <button id="sound-toggle">Enable Sound</button>
+            <button id="test-sound">Test Sound</button>
         </section>
 
     </main>
 
-    <footer>
-        <p>© SkeleGG — Gaming Tools</p>
+    <footer class="site-footer">
+        <a href="../index.html" class="logo">Skele<span>GG</span></a>
+        <p>Once Human Gaming Tools</p>
+        <p class="copyright">© SkeleGG. Once Human is a trademark of its respective owner.</p>
     </footer>
 
 </body>
