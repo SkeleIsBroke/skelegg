@@ -17,20 +17,21 @@ document.addEventListener("DOMContentLoaded", () => {
     })[character]);
   }
 
+
   function renderBuilds(builds) {
     if (!buildGrid) return;
-
+  
     if (buildCount) {
       buildCount.textContent = builds.length;
     }
-
+  
     if (builds.length === 0) {
       buildGrid.innerHTML = `
         <p class="no-results">No builds found. Try another search.</p>
       `;
       return;
     }
-
+  
     buildGrid.innerHTML = builds.map(build => {
       const image = escapeHTML(build.image || "");
       const name = escapeHTML(build.name || "SN700 FINALE");
@@ -39,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const description = escapeHTML(build.description || "Single Target Build");
       const difficulty = escapeHTML(build.difficulty || "Intermediate");
       const id = encodeURIComponent(build.id || "");
-
+  
       return `
         <article class="build-card">
           <div class="build-card-image">
@@ -50,29 +51,29 @@ document.addEventListener("DOMContentLoaded", () => {
               onerror="this.style.display='none';"
             >
           </div>
-
+  
           <div class="build-card-content">
+  
+            <h3>${name}</h3>
+  
             <div class="build-card-tags">
               <span class="build-tag">${weapon}</span>
               <span class="build-tag">${category}</span>
-            </div>
-
-            <h3>${name}</h3>
-
-            <p>${description}</p>
-
-            <div class="build-card-tags">
               <span class="build-tag">${difficulty}</span>
             </div>
-
+  
+            <p>${description}</p>
+  
             <a class="build-card-link" href="build.html?id=${id}">
               View Build →
             </a>
+  
           </div>
         </article>
       `;
     }).join("");
   }
+
 
   function filterBuilds() {
     const searchTerm = buildSearch.value.trim().toLowerCase();
