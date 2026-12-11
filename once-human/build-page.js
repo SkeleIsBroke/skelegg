@@ -132,7 +132,7 @@
     const notes = variant.notes || [];
     const notesSection = notes.length ? `
       <section class="detail-section build-block">
-        <div class="build-section-heading"><div><span class="eyebrow">HOW TO PLAY</span><h2>Build Notes</h2></div></div>
+        <div class="build-section-heading"><div><h2>Build Notes</h2></div></div>
         <div class="build-notes-grid">
           ${notes.map(note => `<article class="build-note"><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.text)}</p></article>`).join('')}
         </div>
