@@ -1,7 +1,7 @@
-
 /* =========================================
    SkeleGG — ONCE HUMAN BUILD LIBRARY
    HOME PAGE STYLES
+   The navbar, logo and footer are styled in ../site.css.
    ========================================= */
 
 :root {
@@ -47,65 +47,6 @@ a {
 button,
 input {
     font: inherit;
-}
-
-/* =========================================
-   NAVIGATION
-   ========================================= */
-
-.navbar {
-    height: 76px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    background: rgba(17, 19, 24, 0.9);
-    border-bottom: 1px solid var(--border);
-
-    position: sticky;
-    top: 0;
-    z-index: 100;
-
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: 900;
-    letter-spacing: -1.5px;
-}
-
-.logo span {
-    color: var(--orange);
-}
-
-.nav-links {
-    display: flex;
-    gap: 35px;
-}
-
-.nav-links a {
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    transition: var(--transition);
-}
-
-.nav-links a:hover,
-.nav-links a.active {
-    color: var(--orange);
-}
-
-.game-label {
-    font-size: 10px;
-    letter-spacing: 2px;
-    font-weight: 800;
-    color: var(--orange);
-    border: 1px solid rgba(244, 130, 42, 0.3);
-    padding: 7px 12px;
-    border-radius: 4px;
 }
 
 /* =========================================
@@ -433,31 +374,6 @@ input {
 }
 
 /* =========================================
-   FOOTER
-   ========================================= */
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 35px 8%;
-    text-align: center;
-}
-
-footer .logo {
-    display: inline-block;
-}
-
-footer p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 8px;
-}
-
-footer .copyright {
-    font-size: 10px;
-    margin-top: 18px;
-}
-
-/* =========================================
    ANIMATIONS
    ========================================= */
 
@@ -479,10 +395,6 @@ footer .copyright {
 
 @media (max-width: 850px) {
 
-    .navbar {
-        padding: 0 5%;
-    }
-
     .hero {
         padding: 75px 7%;
     }
@@ -498,33 +410,6 @@ footer .copyright {
 }
 
 @media (max-width: 600px) {
-
-    .navbar {
-        height: auto;
-        min-height: 65px;
-        padding: 15px 5%;
-        flex-wrap: wrap;
-        gap: 12px;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 10px;
-    }
-
-    .nav-links a {
-        font-size: 11px;
-    }
-
-    .game-label {
-        font-size: 9px;
-    }
 
     .hero {
         min-height: 360px;
@@ -552,7 +437,7 @@ footer .copyright {
         height: 210px;
     }
 }
-   
+
 /* =========================================
    SKELEGG — BUILD DETAIL PAGE
 ========================================= */
