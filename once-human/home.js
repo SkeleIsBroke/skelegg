@@ -33,11 +33,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
     buildGrid.innerHTML = builds.map(build => {
       const image = escapeHTML(build.image || "");
-      const name = escapeHTML(build.name || "Unnamed Build");
-      const weapon = escapeHTML(build.weapon || "Unknown Weapon");
+      const name = escapeHTML(build.name || "SN700 FINALE");
+      const weapon = escapeHTML(build.weapon || "Boss Melting Build");
       const category = escapeHTML(build.category || "General");
-      const description = escapeHTML(build.description || "No description available.");
-      const difficulty = escapeHTML(build.difficulty || "Not specified");
+      const description = escapeHTML(build.description || "Single Target Build");
+      const difficulty = escapeHTML(build.difficulty || "Intermediate");
       const id = encodeURIComponent(build.id || "");
 
       return `
