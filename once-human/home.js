@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  function renderBuilds(builds) {
+    function renderBuilds(builds) {
     if (!buildGrid) return;
   
     if (buildCount) {
@@ -56,13 +56,13 @@ document.addEventListener("DOMContentLoaded", () => {
   
             <h3>${name}</h3>
   
+            <p>${description}</p>
+  
             <div class="build-card-tags">
               <span class="build-tag">${weapon}</span>
               <span class="build-tag">${category}</span>
               <span class="build-tag">${difficulty}</span>
             </div>
-  
-            <p>${description}</p>
   
             <a class="build-card-link" href="build.html?id=${id}">
               View Build →
