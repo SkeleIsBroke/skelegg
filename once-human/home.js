@@ -33,7 +33,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   
     buildGrid.innerHTML = builds.map(build => {
-      const image = escapeHTML(build.image || "");
+      const image = escapeHTML(build.image || "assets/weapons/sn700-finale.webp");
       const name = escapeHTML(build.name || "SN700 FINALE");
       const weapon = escapeHTML(build.weapon || "Boss Melting Build");
       const category = escapeHTML(build.category || "General");
