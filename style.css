@@ -3,6 +3,7 @@
 /* =========================================
    SKELEGG — MAIN SITE (dark theme)
    Same colour tokens as the Once Human timer page.
+   The navbar / logo styles now live in site.css.
    ========================================= */
 
 :root {
@@ -227,52 +228,18 @@ button:focus-visible {
 
 /* =========================================
    HEADER
+   The navbar, logo and nav links are styled in site.css.
+   Here we only keep what is unique to this page.
    ========================================= */
 
 /* Stays hidden until the loader has fully faded away */
-.header {
-  height: 75px;
-  padding: 0 8%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: rgba(9, 9, 9, 0.95);
+.navbar {
   animation: fadeIn 1s calc(var(--glitch-start) + var(--glitch-length) + 1s) backwards;
 }
 
 @keyframes fadeIn {
   from { opacity: 0; }
   to   { opacity: 1; }
-}
-
-.logo {
-  color: var(--accent);
-  font-size: 23px;
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.logo span {
-  color: var(--text);
-}
-
-.navigation {
-  display: flex;
-  gap: 30px;
-}
-
-.navigation a {
-  color: var(--muted);
-  font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  transition: color 0.2s;
-}
-
-.navigation a:hover,
-.navigation a.active {
-  color: var(--accent);
 }
 
 .header-status {
@@ -297,7 +264,7 @@ button:focus-visible {
    ========================================= */
 
 .hero {
-  min-height: calc(100vh - 75px);
+  min-height: calc(100vh - 76px);
   padding: 30px 8% 25px;
   display: flex;
   flex-direction: column;
@@ -556,24 +523,12 @@ button:focus-visible {
     transform: translateX(60px);
   }
 
-  .header {
-    padding: 0 5%;
-  }
-
-  .navigation {
-    gap: 15px;
-  }
-
-  .navigation a {
-    font-size: 11px;
-  }
-
   .header-status {
     display: none;
   }
 
   .hero {
-    min-height: calc(90vh - 75px);
+    min-height: calc(90vh - 76px);
     padding: 25px 5%;
   }
 
@@ -610,19 +565,6 @@ button:focus-visible {
 }
 
 @media (max-width: 420px) {
-  .navigation {
-    gap: 10px;
-  }
-
-  .navigation a {
-    font-size: 10px;
-    letter-spacing: 0;
-  }
-
-  .logo {
-    font-size: 21px;
-  }
-
   .hero-top {
     flex-direction: column;
     gap: 6px;
