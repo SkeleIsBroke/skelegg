@@ -31,18 +31,95 @@
 .inspection-panel p { margin-top:7px; }
 .inspection-panel b { color:#f4a66c; }
 .inspection-card:hover .inspection-panel,.inspection-card:focus-visible .inspection-panel,.inspection-card.is-open .inspection-panel { display:block; }
-.weapon-layout { display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:start; }
-.weapon-primary { grid-column:1; }
-.weapon-secondary-wrap { grid-column:2; padding:16px; border:1px solid #363c48; border-radius:8px; background:#20242d; }
-.weapon-melee { grid-column:1 / -1; max-width:calc(50% - 8px); width:100%; }
-.weapon-switch-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
-.weapon-switch-head h3 { margin:3px 0 0; font-size:16px; }
-.weapon-switch-buttons { display:flex; gap:6px; }
-.weapon-switch-buttons button { width:34px; height:34px; border:1px solid #454c59; border-radius:5px; background:#181b21; color:#f4822a; font-size:22px; cursor:pointer; }
-.weapon-switch-buttons button:hover:not(:disabled) { border-color:#f4822a; background:rgba(244,130,42,.1); }
-.weapon-switch-buttons button:disabled { opacity:.35; cursor:not-allowed; }
-.secondary-card .inspection-card { width:100%; }
-.switch-note { margin-top:10px; color:#858b96; font-size:10px; }
+
+/* WEAPON LAYOUT — THREE EQUAL CARDS */
+
+.weapon-layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+.weapon-primary,
+.weapon-secondary-wrap,
+.weapon-melee {
+    grid-column: auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+/* Remove the oversized secondary weapon container */
+.weapon-secondary-wrap {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+/* Make all weapon cards equally wide */
+.weapon-primary .inspection-card,
+.secondary-card .inspection-card,
+.weapon-melee .inspection-card {
+    width: 100%;
+}
+
+/* Keep image dimensions consistent */
+.weapon-primary .inspection-image,
+.secondary-card .inspection-image,
+.weapon-melee .inspection-image {
+    height: 165px;
+}
+
+/* Secondary weapon heading and switch arrows */
+.weapon-switch-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 48px;
+    margin-bottom: 12px;
+}
+
+.weapon-switch-head h3 {
+    margin: 3px 0 0;
+    font-size: 14px;
+}
+
+.weapon-switch-buttons {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.weapon-switch-buttons button {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #454c59;
+    border-radius: 5px;
+    background: #181b21;
+    color: #f4822a;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.weapon-switch-buttons button:hover:not(:disabled) {
+    border-color: #f4822a;
+    background: rgba(244,130,42,.1);
+}
+
+.weapon-switch-buttons button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+.switch-note {
+    margin-top: 10px;
+    color: #858b96;
+    font-size: 10px;
+}
+
 .build-notes-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
 .build-note { padding:16px; border:1px solid #363c48; border-radius:7px; background:#242832; }
 .build-note h3 { margin:0 0 7px; color:#f4a66c; font-size:14px; }
@@ -52,6 +129,14 @@
 .coming-soon p { color:#9296a0; }
 @media (hover:none) { .inspection-card:hover { transform:none; } .inspection-panel { display:none; } .inspection-card.is-open .inspection-panel { display:block; } }
 @media (max-width:700px) {
+  .weapon-layout {
+        grid-template-columns: 1fr;
+    }
+    .weapon-primary,
+    .weapon-secondary-wrap,
+    .weapon-melee {
+        grid-column: 1;
+        max-width: none;
   .variant-heading,.build-section-heading { align-items:flex-start; flex-direction:column; }
   .variant-tabs { flex-direction:column; }
   .variant-tab { text-align:left; }
