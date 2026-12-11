@@ -86,8 +86,7 @@
     const armourSection = section(
       'Armour',
       'Six armour slots. The Key Gear is the build-defining piece.',
-      armourCards,
-      'armour-section'
+      armourCards
     );
     const foodSection = section('Chef Food & Drink Buffs', 'Choose two food buffs and two drink buffs.', foodCards);
     const deviationSection = section('Deviation', 'Recommended companion and setup.', deviationCards);
