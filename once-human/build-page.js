@@ -7,33 +7,66 @@
   let activeVariant = 'lowHp';
   let secondaryItems = [];
   let secondaryIndex = 0;
+  let swapTurns = 0;
 
   const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[char]));
 
-  /* Fields shown on every card, in this order (label -> key in builds.json) */
-  const DETAIL_FIELDS = [
-    ['Mod', 'mod'],
+  /* Text-only fields shown on every card, in this order (label -> key in builds.json) */
+  const TEXT_FIELDS = [
     ['Suffix', 'suffix'],
-    ['Hide', 'hide'],
     ['Calibration', 'calibration'],
-    ['Substat', 'substat'],
     ['Why it is used', 'reason']
+  ];
+
+  /* Fields that can hold a picture: mod / hide.
+     Each can be a plain string, one {name, image, note} object, or an array of them. */
+  const VISUAL_FIELDS = [
+    ['Mod', 'mod'],
+    ['Hide', 'hide']
   ];
 
   const imageMarkup = (item, label) => item.image
     ? `<img src="${escapeHTML(item.image)}" alt="${escapeHTML(item.name || label)}" loading="lazy">`
     : `<span class="image-placeholder">ADD IMAGE</span>`;
 
+  function normalizeVisual(value) {
+    if (!value) return [];
+    return (Array.isArray(value) ? value : [value]).map(entry =>
+      typeof entry === 'string'
+        ? { name: entry, hasSlot: false }
+        : { ...entry, hasSlot: true }
+    );
+  }
+
+  function chipMarkup(entry) {
+    const thumb = entry.hasSlot
+      ? `<span class="chip-thumb">${entry.image
+          ? `<img src="${escapeHTML(entry.image)}" alt="${escapeHTML(entry.name)}" loading="lazy">`
+          : '+'}</span>`
+      : '';
+    return `<span class="mod-chip">${thumb}
+      <span class="chip-text">
+        <span class="chip-name">${escapeHTML(entry.name)}</span>
+        ${entry.note ? `<span class="chip-note">${escapeHTML(entry.note)}</span>` : ''}
+      </span></span>`;
+  }
+
   /* Cards are static: all information is always visible (no hover, no click). */
   function itemCard(item, slot = '') {
     const details = [];
     if (item.description) details.push(`<p class="item-description">${escapeHTML(item.description)}</p>`);
-    DETAIL_FIELDS.forEach(([label, key]) => {
+
+    VISUAL_FIELDS.forEach(([label, key]) => {
+      const entries = normalizeVisual(item[key]);
+      if (!entries.length) return;
+      details.push(`<div class="detail-row"><span class="detail-label">${label}</span><div class="chip-list">${entries.map(chipMarkup).join('')}</div></div>`);
+    });
+
+    TEXT_FIELDS.forEach(([label, key]) => {
       if (item[key]) details.push(`<p><b>${label}:</b> ${escapeHTML(item[key])}</p>`);
     });
-    if (Array.isArray(item.notes)) item.notes.forEach(note => details.push(`<p>${escapeHTML(note)}</p>`));
 
     return `
       <article class="inspection-card">
@@ -60,18 +93,20 @@
 
   function secondaryMarkup() {
     if (!secondaryItems.length) return '<p class="switch-note">No secondary weapon added.</p>';
-    return itemCard(secondaryItems[secondaryIndex], 'SECONDARY WEAPON');
+    const label = secondaryItems.length > 1
+      ? `SECONDARY WEAPON ${secondaryIndex + 1}/${secondaryItems.length}`
+      : 'SECONDARY WEAPON';
+    return itemCard(secondaryItems[secondaryIndex], label);
   }
 
   function updateSecondary() {
     const card = document.getElementById('secondary-card');
-    const name = document.getElementById('secondary-name');
-    const count = document.getElementById('secondary-count');
-    if (!card) return;
-    card.innerHTML = secondaryMarkup();
-    if (name) name.textContent = secondaryItems[secondaryIndex]?.name || 'Not set';
-    if (count) count.textContent = secondaryItems.length ? `${secondaryIndex + 1} / ${secondaryItems.length}` : '';
+    if (card) card.innerHTML = secondaryMarkup();
+    const icon = document.querySelector('#secondary-swap .swap-icon');
+    if (icon) icon.style.transform = `rotate(${swapTurns * 180}deg)`;
   }
+
+  const SWAP_ICON = `<svg class="swap-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-15-6.7L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15 6.7l3-2.7"/><path d="M16 16h5v5"/></svg>`;
 
   function renderVariant() {
     const container = document.getElementById('variant-content');
@@ -83,7 +118,7 @@
         <section class="detail-section build-block coming-soon">
           <span class="eyebrow">IN DEVELOPMENT</span>
           <h2>${escapeHTML(label)}</h2>
-          <p>This setup will be added when its equipment and mod choices are finalised.</p>
+          <p>This setup will be added when its equipment and mod choices are finalized.</p>
         </section>`;
       return;
     }
@@ -91,38 +126,40 @@
     const weapons = variant.weapons || {};
     secondaryItems = weapons.secondary || [];
     secondaryIndex = 0;
-    const hasMultipleSecondaries = secondaryItems.length > 1;
+    swapTurns = 0;
+
+    /* Build notes come first */
+    const notes = variant.notes || [];
+    const notesSection = notes.length ? `
+      <section class="detail-section build-block">
+        <div class="build-section-heading"><div><span class="eyebrow">HOW TO PLAY</span><h2>Build Notes</h2></div></div>
+        <div class="build-notes-grid">
+          ${notes.map(note => `<article class="build-note"><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.text)}</p></article>`).join('')}
+        </div>
+      </section>` : '';
 
     const weaponSection = `
       <section class="detail-section build-block">
         <div class="build-section-heading">
           <div><span class="eyebrow">WEAPON SETUP</span><h2>Weapons</h2></div>
-          <p>Primary, secondary and melee options with their recommended setup.</p>
+          <p>Primary, secondary and melee options with their mods and calibration.</p>
         </div>
         <div class="weapon-layout">
           <div class="weapon-primary">${weapons.primary ? itemCard(weapons.primary, 'PRIMARY WEAPON') : ''}</div>
           <div class="weapon-secondary-wrap">
-            <div class="weapon-switch-head">
-              <div>
-                <span class="inspection-slot">SECONDARY OPTIONS <span id="secondary-count"></span></span>
-                <p id="secondary-name" class="weapon-switch-name"></p>
-              </div>
-              <div class="weapon-switch-buttons">
-                <button type="button" id="secondary-prev" aria-label="Previous secondary weapon" ${hasMultipleSecondaries ? '' : 'disabled'}>‹</button>
-                <button type="button" id="secondary-next" aria-label="Next secondary weapon" ${hasMultipleSecondaries ? '' : 'disabled'}>›</button>
-              </div>
-            </div>
             <div id="secondary-card" class="secondary-card" aria-live="polite"></div>
-            ${hasMultipleSecondaries ? '<p class="switch-note">Use the arrows to switch between secondary weapon options.</p>' : ''}
+            ${secondaryItems.length > 1
+              ? `<button type="button" id="secondary-swap" class="swap-btn" aria-label="Swap secondary weapon" title="Swap secondary weapon">${SWAP_ICON}<span>Swap</span></button>`
+              : ''}
           </div>
           <div class="weapon-melee">${weapons.melee ? itemCard(weapons.melee, 'MELEE') : ''}</div>
         </div>
       </section>`;
 
-    const armourSection = section(
-      'Armour',
-      'Six armour slots. The Key Gear is the build-defining piece.',
-      (variant.armour || []).map(item => itemCard(item, item.slot)),
+    const armorSection = section(
+      'Armor',
+      'Six armor slots. The Key Gear is the build-defining piece.',
+      (variant.armor || []).map(item => itemCard(item, item.slot)),
       'grid-3'
     );
     const foodSection = section(
@@ -138,16 +175,7 @@
       'grid-3'
     );
 
-    const notes = variant.notes || [];
-    const notesSection = notes.length ? `
-      <section class="detail-section build-block">
-        <div class="build-section-heading"><div><span class="eyebrow">HOW TO PLAY</span><h2>Build Notes</h2></div></div>
-        <div class="build-notes-grid">
-          ${notes.map(note => `<article class="build-note"><h3>${escapeHTML(note.title)}</h3><p>${escapeHTML(note.text)}</p></article>`).join('')}
-        </div>
-      </section>` : '';
-
-    container.innerHTML = weaponSection + armourSection + foodSection + deviationSection + notesSection;
+    container.innerHTML = notesSection + weaponSection + armorSection + foodSection + deviationSection;
     updateSecondary();
   }
 
@@ -173,7 +201,7 @@
       <section class="variant-area">
         <div class="variant-heading">
           <div><span class="eyebrow">CHOOSE YOUR SETUP</span><h2>Build Variants</h2></div>
-          <p>Same weapon core, different armour and survivability approach.</p>
+          <p>Same weapon core, different armor and survivability approach.</p>
         </div>
         <div class="variant-tabs" role="tablist" aria-label="Build variants">
           ${tab('lowHp', 'Low-HP Critical', 'End game', true)}
@@ -199,10 +227,9 @@
       return;
     }
 
-    const arrow = event.target.closest('#secondary-prev, #secondary-next');
-    if (arrow && secondaryItems.length > 1) {
-      const step = arrow.id === 'secondary-next' ? 1 : -1;
-      secondaryIndex = (secondaryIndex + step + secondaryItems.length) % secondaryItems.length;
+    if (event.target.closest('#secondary-swap') && secondaryItems.length > 1) {
+      secondaryIndex = (secondaryIndex + 1) % secondaryItems.length;
+      swapTurns += 1;
       updateSecondary();
     }
   });
@@ -211,7 +238,12 @@
   content.addEventListener('error', event => {
     const img = event.target;
     if (img.tagName !== 'IMG') return;
+    const inChip = img.closest('.chip-thumb');
     const placeholder = document.createElement('span');
+    if (inChip) {
+      inChip.textContent = '+';
+      return;
+    }
     placeholder.className = 'image-placeholder';
     placeholder.textContent = 'ADD IMAGE';
     img.replaceWith(placeholder);
