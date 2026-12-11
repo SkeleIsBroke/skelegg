@@ -14,24 +14,36 @@
             "primary": {
               "name": "SN700 FINALE",
               "image": "assets/weapons/sn700-finale.webp",
-              "description": "Main damage weapon for this build.",
-              "calibration": "Rapid Sniper",
-              "substat": "Prioritise Weapon Damage over Critical Rate or Critical Damage.",
-              "reason": "This is the primary weapon. Upgrade it to 6 Stars and Tier V for maximum weapon damage."
+              "description": "Main damage weapon for this build. Upgrade it to 6 Stars and Tier V for maximum weapon damage.",
+              "mod": {
+                "name": "Shatter Them All",
+                "image": "assets/mods/shatter-them-all.webp",
+                "note": "Shrapnel suffix"
+              },
+              "calibration": "Rapid Sniper (Weapon + Crit/CritDMG)"
             },
             "secondary": [
               {
                 "name": "AWS.338 BULLSEYE (BINGO)",
                 "image": "assets/weapons/aws-338-bingo.webp",
                 "description": "Used mainly to mark enemies with Bullseye.",
-                "calibration": "Rapid Sniper",
-                "substat": "Weakspot",
-                "reason": "When switching to BINGO from another weapon, its first hit automatically triggers Bullseye. The Weakspot substat is useful but not essential for its marking role."
+                "mod": {
+                  "name": "Vulnerability Amplifier",
+                  "image": "assets/mods/vulnerability-amplifier.webp",
+                  "note": "Bullseye suffix"
+                },
+                "calibration": "Rapid Sniper (Weapon + Weakspot DMG)",
+                "reason": "When switching to BINGO from another weapon, its first hit automatically triggers Bullseye."
               },
               {
                 "name": "RECURVE CROSSBOW",
                 "image": "assets/weapons/recurve-crossbow.webp",
                 "description": "Alternative secondary weapon for applying Bullseye.",
+                "mod": {
+                  "name": "Vulnerability Amplifier",
+                  "image": "assets/mods/vulnerability-amplifier.webp",
+                  "note": "Bullseye suffix"
+                },
                 "calibration": "Any viable calibration",
                 "reason": "Hitting an enemy's weakspot triggers Bullseye and grants all weapons +15% Critical Rate against that enemy for 10 seconds."
               }
@@ -40,63 +52,73 @@
               "name": "KUKRI",
               "image": "assets/weapons/kukri.webp",
               "description": "Recommended melee weapon.",
-              "reason": "Included as the melee choice for this loadout."
+              "mod": "Any / none",
+              "reason": "Grants crit rate and weapon damage bonus after defeating an enemy with a heavy strike (use heavy strike to break a sticky ice to get said bonuses)."
             }
           },
-          "armour": [
+          "armor": [
             {
               "slot": "Helmet / Key Gear",
               "name": "Caged Helmet",
               "image": "assets/armor/caged-helmet.webp",
-              "mod": "Weapon Symphony or Momentum Up",
+              "mod": [
+                { "name": "Weapon Symphony", "image": "assets/mods/weapon-symphony.webp" },
+                { "name": "Momentum Up", "image": "assets/mods/momentum-up.webp" }
+              ],
               "suffix": "Lunar",
-              "hide": "Lunar Rabbit Fur",
+              "hide": { "name": "Lunar Rabbit Fur", "image": "assets/hides/lunar-rabbit-fur.webp" },
               "reason": "This is the Key Gear piece and the build-defining helmet. Only one Key Gear can be equipped at a time."
             },
             {
               "slot": "Mask",
               "name": "Dark Resonance Mask",
               "image": "assets/armor/dark-resonance-mask.webp",
-              "mod": "Explosive Shrapnel",
+              "mod": { "name": "Explosive Shrapnel", "image": "assets/mods/explosive-shrapnel.webp" },
               "suffix": "Shrapnel",
-              "hide": "Starfall Cowhide",
+              "hide": { "name": "Starfall Cowhide", "image": "assets/hides/starfall-cowhide.webp" },
               "reason": "Starfall Cowhide on the mask provides additional Weapon Damage while airborne."
             },
             {
-              "slot": "Top Armour",
+              "slot": "Top Armor",
               "name": "Dark Resonance Vest",
               "image": "assets/armor/dark-resonance-top.webp",
               "mod": "Any suitable mod",
               "suffix": "Lunar",
-              "hide": "Lunar Rabbit Fur",
-              "reason": "One of the flexible non-Key Gear armour slots."
+              "hide": { "name": "Lunar Rabbit Fur", "image": "assets/hides/lunar-rabbit-fur.webp" },
+              "reason": "One of the flexible non-Key Gear armor slots."
             },
             {
-              "slot": "Bottom Armour",
+              "slot": "Bottom Armor",
               "name": "Dark Resonance Bottoms",
               "image": "assets/armor/dark-resonance-bottom.webp",
-              "mod": "Reload Rampage for Silo / Deadshot for bossing",
+              "mod": [
+                { "name": "Reload Rampage", "note": "For Silo", "image": "assets/mods/reload-rampage.webp" },
+                { "name": "Deadshot", "note": "For bossing", "image": "assets/mods/deadshot.webp" }
+              ],
               "suffix": "Aero or Downstar",
-              "hide": "Wasteland Wolf Skin",
-              "reason": "The Deadshot setup uses the 9-bullet magazine presets. Wasteland Wolf Skin on a top or bottom armour piece grants +20 Stamina."
+              "hide": { "name": "Wasteland Wolf Skin", "image": "assets/hides/wasteland-wolf-skin.webp" },
+              "reason": "The Deadshot setup uses the 9-bullet magazine presets. Wasteland Wolf Skin on a top or bottom armor piece grants +20 Stamina."
             },
             {
               "slot": "Gloves",
               "name": "Treacherous Tides Gloves",
               "image": "assets/armor/treacherous-tides-gloves.webp",
-              "mod": "Crit Boost or Crit Amp",
+              "mod": [
+                { "name": "Crit Boost", "image": "assets/mods/crit-boost.webp" },
+                { "name": "Crit Amp", "image": "assets/mods/crit-amp.webp" }
+              ],
               "suffix": "Aero or Crescent",
-              "hide": "Lunar Rabbit Fur",
-              "reason": "Part of the recommended Treacherous Tides armour combination."
+              "hide": { "name": "Lunar Rabbit Fur", "image": "assets/hides/lunar-rabbit-fur.webp" },
+              "reason": "Part of the recommended Treacherous Tides armor combination."
             },
             {
               "slot": "Shoes",
               "name": "Treacherous Tides Shoes",
               "image": "assets/armor/treacherous-tides-shoes.webp",
-              "mod": "Rush Hour",
+              "mod": { "name": "Rush Hour", "image": "assets/mods/rush-hour.webp" },
               "suffix": "Phantasmal or Downstar",
-              "hide": "Lunar Rabbit Fur",
-              "reason": "Part of the recommended Treacherous Tides armour combination."
+              "hide": { "name": "Lunar Rabbit Fur", "image": "assets/hides/lunar-rabbit-fur.webp" },
+              "reason": "Part of the recommended Treacherous Tides armor combination."
             }
           ],
           "foodBuffs": [
@@ -135,16 +157,16 @@
           ],
           "notes": [
             {
-              "title": "Key Gear & armour flexibility",
-              "text": "Only one Key Gear item can be equipped. Keep Caged Helmet as the Key Gear. The other armour pieces can be rearranged: Dark Resonance on top and bottom with Treacherous Tides on gloves and shoes, or the reverse."
+              "title": "Key Gear & armor flexibility",
+              "text": "Only one Key Gear item can be equipped. Keep Caged Helmet as the Key Gear. The other armor pieces can be rearranged: Dark Resonance on top and bottom with Treacherous Tides on gloves and shoes, or the reverse."
             },
             {
-              "title": "Armour set bonuses",
-              "text": "The four-piece Lunar Rabbit Fur set grants a hidden +20% Weakspot Damage bonus while airborne. Starfall Cowhide on the mask adds Weapon Damage while airborne. Wasteland Wolf Skin on any top or bottom armour piece grants +20 Stamina."
+              "title": "Armor set bonuses",
+              "text": "The four-piece Lunar Rabbit Fur set grants a hidden +20% Weakspot Damage bonus while airborne. Starfall Cowhide on the mask adds Weapon Damage while airborne. Wasteland Wolf Skin on any top or bottom armor piece grants +20 Stamina."
             },
             {
               "title": "Upgrade priorities",
-              "text": "For critical and weakspot builds, prioritise upgrading the main weapon to 6 Stars and Tier V. Weapon tier increases weapon damage. Armour tier increases player HP and Pollution Resistance."
+              "text": "For critical and weakspot builds, prioritize upgrading the main weapon to 6 Stars and Tier V. Weapon tier increases weapon damage. Armor tier increases player HP and Pollution Resistance."
             },
             {
               "title": "Shrapnel & airborne damage",
