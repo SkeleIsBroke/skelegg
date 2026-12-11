@@ -1,5 +1,6 @@
 /* =========================================
    SKELEGG — ONCE HUMAN TIMER
+   The navbar, logo and footer are styled in ../site.css.
    ========================================= */
 
 :root {
@@ -31,44 +32,6 @@ body {
     min-height: 100vh;
 }
 
-/* HEADER */
-
-.header {
-    height: 75px;
-    padding: 0 8%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    background: rgba(9, 9, 9, 0.95);
-}
-
-.logo {
-    color: var(--accent);
-    font-size: 23px;
-    font-weight: 900;
-    text-decoration: none;
-    letter-spacing: -1px;
-}
-
-.header nav {
-    display: flex;
-    gap: 30px;
-}
-
-.header nav a {
-    color: var(--muted);
-    text-decoration: none;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: color 0.2s;
-}
-
-.header nav a:hover {
-    color: var(--accent);
-}
-
 /* MAIN */
 
 .container {
@@ -88,6 +51,13 @@ body {
     font-size: 11px;
     letter-spacing: 4px;
     margin-bottom: 18px;
+}
+
+.server-region {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-top: 12px;
 }
 
 .hero h1 {
@@ -179,27 +149,9 @@ body {
     border-color: var(--accent);
 }
 
-/* FOOTER */
-
-footer {
-    border-top: 1px solid var(--border);
-    padding: 25px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
-}
-
 /* RESPONSIVE */
 
 @media (max-width: 650px) {
-
-    .header {
-        padding: 0 5%;
-    }
-
-    .header nav {
-        gap: 15px;
-    }
 
     .container {
         width: 90%;
