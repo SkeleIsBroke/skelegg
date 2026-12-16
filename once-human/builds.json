@@ -64,13 +64,11 @@
               "mod": [
                 {
                   "name": "Weapon Symphony",
-                  "image": "assets/mods/weapon-symphony.webp",
-				  "note" : "- After switching weapons: Fire Rate +10% and Weapon DMG +25%. The effect decreases by 10% per second, up to a maximum decrease of 60%."
+                  "image": "assets/mods/weapon-symphony.webp"
                 },
                 {
                   "name": "Momentum Up",
-                  "image": "assets/mods/momentum-up.webp",
-				  "note" : "First 50% of the magazine: Fire Rate +10%. Remaining 50% of the magazine: Weapon DMG +30%."
+                  "image": "assets/mods/momentum-up.webp"
                 }
               ],
               "suffix": "Lunar",
