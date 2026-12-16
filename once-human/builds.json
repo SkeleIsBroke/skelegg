@@ -4,7 +4,7 @@
       "id": "sn700-crit",
       "title": "SN700 FINALE — Critical Build",
       "category": "CRITICAL / SHRAPNEL",
-      "playstyle": "Critical-focused • Shrapnel",
+      "playstyle": "Crit-focused • Shrapnel",
       "difficulty": "Intermediate",
       "description": "A critical-focused SN700 FINALE setup built around Bullseye marking, Shrapnel triggers and airborne damage bonuses. Select a build variant below.",
       "variants": {
@@ -16,9 +16,9 @@
               "image": "assets/weapons/sn700-finale.webp",
               "description": "Main damage weapon for this build. Upgrade it to 6 Stars and Tier V for maximum weapon damage.",
               "mod": {
-                "name": "Shatter Them All",
+                "name": "Shatter Them All - Shrapenel Suffix",
                 "image": "assets/mods/shatter-them-all.webp",
-                "note": "Shrapnel suffix"
+                "note": "Core effect: Each additional body part hit by Shrapnel increases Shrapnel DMG by 15%, up to 45%"
               },
               "calibration": "Rapid Sniper (Weapon + Crit/CritDMG)"
             },
@@ -28,24 +28,24 @@
                 "image": "assets/weapons/aws-338-bingo.webp",
                 "description": "Used mainly to mark enemies with Bullseye.",
                 "mod": {
-                  "name": "Vulnerability Amplifier",
+                  "name": "Vulnerability Amplifier - The Bullseye Suffix",
                   "image": "assets/mods/vulnerability-amplifier.webp",
-                  "note": "Bullseye suffix"
+                  "note": "Core effect: The Bull's Eye adds Vulnerability +8%"
                 },
                 "calibration": "Rapid Sniper (Weapon + Weakspot DMG)",
-                "reason": "When switching to BINGO from another weapon, its first hit automatically triggers Bullseye."
+                "reason": "After switching weapons, your first weapon hit guarantees The Bull's Eye."
               },
               {
                 "name": "RECURVE CROSSBOW",
                 "image": "assets/weapons/recurve-crossbow.webp",
                 "description": "Alternative secondary weapon for applying Bullseye.",
                 "mod": {
-                  "name": "Vulnerability Amplifier",
+                  "name": "Vulnerability Amplifier - The Bullseye Suffix",
                   "image": "assets/mods/vulnerability-amplifier.webp",
-                  "note": "Bullseye suffix"
+                  "note": "Core effect: The Bull's Eye adds Vulnerability +8%"
                 },
                 "calibration": "Any viable calibration",
-                "reason": "Hitting an enemy's weakspot triggers Bullseye and grants all weapons +15% Critical Rate against that enemy for 10 seconds."
+                "reason": "- Hit an enemy's weakspot to apply The Bull's Eye. Marked targets receive Vulnerability +8%. All weapons gain +15% Crit Rate against marked targets for 10 seconds."
               }
             ],
             "melee": {
@@ -53,7 +53,7 @@
               "image": "assets/weapons/kukri.webp",
               "description": "Recommended melee weapon.",
               "mod": "Any / none",
-              "reason": "Grants crit rate and weapon damage bonus after defeating an enemy with a heavy strike (use heavy strike to break a sticky ice to get said bonuses)."
+              "reason": "- On defeating an enemy: all weapons gain +30% Attack and +15% Crit Rate for 10 seconds. Defeating an enemy with a heavy strike: Psi Intensity +20% and restores HP equal to 200% of Psi Intensity."
             }
           },
           "armor": [
@@ -64,19 +64,22 @@
               "mod": [
                 {
                   "name": "Weapon Symphony",
-                  "image": "assets/mods/weapon-symphony.webp"
+                  "image": "assets/mods/weapon-symphony.webp",
+				  "note" : "- After switching weapons: Fire Rate +10% and Weapon DMG +25%. The effect decreases by 10% per second, up to a maximum decrease of 60%."
                 },
                 {
                   "name": "Momentum Up",
-                  "image": "assets/mods/momentum-up.webp"
+                  "image": "assets/mods/momentum-up.webp",
+				  "note" : "First 50% of the magazine: Fire Rate +10%. Remaining 50% of the magazine: Weapon DMG +30%."
                 }
               ],
               "suffix": "Lunar",
               "hide": {
                 "name": "Lunar Rabbit Fur",
-                "image": "assets/hides/lunar-rabbit-fur.webp"
+                "image": "assets/hides/lunar-rabbit-fur.webp",
+				"note": "4-pcs lunar rabbit fur grands extra +20% weakspot damage"
               },
-              "reason": "This is the Key Gear piece and the build-defining helmet. Only one Key Gear can be equipped at a time."
+              "reason": "Whenever Shrapnel triggers, it triggers one additional time. This is the Key Gear piece and the build-defining helmet. Only one Key Gear can be equipped at a time."
             },
             {
               "slot": "Mask",
@@ -89,9 +92,10 @@
               "suffix": "Shrapnel",
               "hide": {
                 "name": "Starfall Cowhide",
-                "image": "assets/hides/starfall-cowhide.webp"
+                "image": "assets/hides/starfall-cowhide.webp",
+				"note": "Weapon DMG +8% when Stamina is 120 or higher; the effect doubles while airborne (+16%)"
               },
-              "reason": "Starfall Cowhide on the mask provides additional Weapon Damage while airborne."
+              "reason": "3-pcs Dark Resonance set grants 42% weapon/status dmg bomus and 10% shield for 10 seconds after using deviant ultimate"
             },
             {
               "slot": "Top Armor",
@@ -101,9 +105,10 @@
               "suffix": "Lunar",
               "hide": {
                 "name": "Lunar Rabbit Fur",
-                "image": "assets/hides/lunar-rabbit-fur.webp"
+                "image": "assets/hides/lunar-rabbit-fur.webp",
+				"note": "4-pcs lunar rabbit fur grands extra +20% weakspot damage"
               },
-              "reason": "One of the flexible non-Key Gear armor slots."
+              "reason": "3-pcs Dark Resonance set grants 42% weapon/status dmg bomus and 10% shield for 10 seconds after using deviant ultimate"
             },
             {
               "slot": "Bottom Armor",
@@ -124,9 +129,10 @@
               "suffix": "Aero or Downstar",
               "hide": {
                 "name": "Wasteland Wolf Skin",
-                "image": "assets/hides/wasteland-wolf-skin.webp"
+                "image": "assets/hides/wasteland-wolf-skin.webp",
+				"note": "Max Stamina +20 and Sprint Speed +5%"
               },
-              "reason": "The Deadshot setup uses the 9-bullet magazine presets. Wasteland Wolf Skin on a top or bottom armor piece grants +20 Stamina."
+              "reason": "3-pcs Dark Resonance set grants 42% weapon/status dmg bomus and 10% shield for 10 seconds after using deviant ultimate"
             },
             {
               "slot": "Gloves",
@@ -145,9 +151,10 @@
               "suffix": "Aero or Crescent",
               "hide": {
                 "name": "Lunar Rabbit Fur",
-                "image": "assets/hides/lunar-rabbit-fur.webp"
+                "image": "assets/hides/lunar-rabbit-fur.webp",
+				"note": "4-pcs lunar rabbit fur grands extra +20% weakspot damage"
               },
-              "reason": "Part of the recommended Treacherous Tides armor combination."
+              "reason": "2-pcs Tracherous Tides set grants +12% weapon and status damage bonus when hp drops below 70%"
             },
             {
               "slot": "Shoes",
@@ -160,9 +167,10 @@
               "suffix": "Phantasmal or Downstar",
               "hide": {
                 "name": "Lunar Rabbit Fur",
-                "image": "assets/hides/lunar-rabbit-fur.webp"
+                "image": "assets/hides/lunar-rabbit-fur.webp",
+				"note": "4-pcs lunar rabbit fur grands extra +20% weakspot damage"
               },
-              "reason": "Part of the recommended Treacherous Tides armor combination."
+              "reason": "2-pcs Tracherous Tides set gives +12% weapon and status damage when hp is below 70%"
             }
           ],
           "foodBuffs": [
@@ -170,19 +178,21 @@
               "type": "FOOD 1",
               "name": "Mixed Fried Hot Dog",
               "image": "assets/food/mixed-fried-hot-dog.webp",
-              "reason": "Increases damage against Bullseye-marked enemies."
+			  "note" : "Bear Meat: +2% Shrapenel DMG, Pristine Bear Meat: +3% Shrapenel DMG",
+              "reason": "Increases damage against enemies affected by The Bull's Eye by +20% for 30 minutes"
             },
             {
               "type": "FOOD 2",
               "name": "Canned Meat",
               "image": "assets/food/canned-meat.webp",
-              "reason": "Provides a Shrapnel damage bonus."
+			  "note" : "Bear Meat: +2% Shrapenel DMG, Pristine Bear Meat: +3% Shrapenel DMG",
+              "reason": "+10% Shrapnel DMG"
             },
             {
               "type": "DRINK 1",
               "name": "Whimsy Drink",
               "image": "assets/food/whimsical-drink.webp",
-              "reason": "Provides a Weapon Damage bonus."
+              "reason": "+10% Weapon DMG"
             },
             {
               "type": "DRINK 2",
@@ -190,22 +200,23 @@
                 {
                   "name": "Stardust Mushroom Soup",
                   "image": "assets/food/stardust-mushroom-soup.webp",
-                  "reason": "Provides Stamina and a small Shrapnel damage bonus."
+				  "note" : "Bear Meat: +2% Shrapenel DMG, Pristine Bear Meat: +3% Shrapenel DMG",
+                  "reason": "+20% Max Stamina and +30% Stamina Recovery Speed"
                 },
                 {
                   "name": "Stardust Energy Drink",
                   "image": "assets/food/stardust-energy-drink.webp",
-                  "reason": "Provides double jump."
+                  "reason": "Grants Double Jump ability"
                 }
               ]
             }
           ],
           "deviations": [
             {
-              "name": "Butterfly's Emissary",
+              "name": "Butterfly's Emissary - Glistening Blue",
               "image": "assets/deviations/butterfly-emissary.webp",
-              "description": "Recommended deviation. Target setup: 5/5 with the appropriate stats.",
-              "reason": "Exact stat priorities and deviation image are still to be added."
+              "description": "Recommended deviation. Target setup: 5/5 with Power Rewind 2 and Moonlit Assult",
+              "reason": "Ultimate grants you guaranteed weakspot hit for a window of time and also grants weapon damage. (Also, shrapenel only triggers if you hit weakspot)"
             }
           ],
           "notes": [
@@ -228,10 +239,19 @@
             {
               "title": "Bullseye",
               "text": "Bullseye marks enemies so you deal more damage to them. Use BINGO or the Recurve Crossbow to apply the mark, then switch back to SN700 FINALE for your main damage."
+            },
+            {
+              "title": "Food Buffs",
+              "text": "Use 5/5 Chefosauraus deviation for increased buff effects (up to +38%)"
             }
-          ]
+          ],
+          "tag": "End game"
         },
         "highHp": null
+      },
+      "weapon": "SN700 FINALE",
+      "variantLabels": {
+        "highHp": "High-HP Critical"
       }
     }
   ]
